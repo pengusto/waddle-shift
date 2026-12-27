@@ -1,4 +1,9 @@
-# Wingman extension app icon
+# Wingman website icon and historical extension artwork
+
+The current extension uses the Waddle penguin with purple sunglasses. Its masters
+are `src/assets/icons/logo.svg` and `src/assets/icons/small.svg` (16 and 32 px).
+Render each PNG directly from the matching SVG at its target size. The Wingman
+exporter now writes only web assets. The extension instructions below are historical.
 
 Approved dark variant of concept B: a purple penguin whose right wing is a
 direction arrow. Purple `#8167FF`, dark tile `#0B0B10`, white face `#FFFFFF`.
@@ -34,7 +39,7 @@ copies the reviewed SVG, and updates website icons and their `digital/` copies.
 To change the geometry, render the regular SVG at exactly
 1024 × 1024 and the small SVG at exactly 16 × 16 into the named master PNGs first.
 Inspect both sizes before exporting. The older `docs/branding/export-icons.py`
-also delegates all deployed icon exports here while retaining historical Push P
+delegates web icon exports here while retaining historical Push P
 artwork exports. Its older `source/` files are not the deployed Wingman masters.
 
 The old extension SVG and PNGs are retained under `../previous-push-p/extension/`.
@@ -59,9 +64,9 @@ circle were verified. Keep individual ICO frames: resizing one large frame would
 lose the separate tiny drawing. The maskable export places a 288 px tile inside
 a 512 px opaque canvas, including antialiased tile edges within the safe circle.
 
-## Transparent extension variant
+## Historical transparent extension variant
 
-The next extension package uses `wingman-extension.svg` / `extension-1024.png`
+The previous extension package used `wingman-extension.svg` / `extension-1024.png`
 without the dark tile. Its tighter 232-unit viewBox enlarges the penguin, while
 `wingman-extension-small.svg` / `extension-small-16.png` retain the independent
 16 px drawing. White face/belly remain deliberately opaque; the surrounding

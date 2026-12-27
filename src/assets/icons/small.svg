@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" role="img" aria-label="Push My Tabs" viewBox="0 0 128 128">
+<path d="M44 5H84Q123 5 123 44V84Q123 123 84 123H44Q5 123 5 84V44Q5 5 44 5Z" fill="#191437" stroke="#bc8cff" stroke-width="8"/>
+<g transform="translate(0 0)">
+<g fill="white">
+<ellipse cx="43" cy="62" rx="31" ry="31"/>
+<ellipse cx="85" cy="62" rx="31" ry="31"/>
+</g>
+<path fill="#ff8b00" d="M53 75H75L64 88Z"/>
+<g transform="rotate(-5 64 55)">
+<path fill="#5125c8" stroke="white" stroke-width="2" d="M13 44H115Q120 44 117 53L114 55C111 82 77 84 70 61Q64 48 58 61C51 84 17 82 14 55L11 53Q8 44 13 44Z"/>
+<path d="M85 51L93 59L85 67" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

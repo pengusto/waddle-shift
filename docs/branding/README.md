@@ -1,7 +1,7 @@
 # Push My Tabs branding
 
-The extension and website use the approved dark **Wingman** penguin app icon, including
-a separately drawn 16 px cut. See [the Wingman sources and rebuild guide](wingman/README.md).
+The extension uses the Waddle penguin with purple sunglasses. The website retains
+[Wingman](wingman/README.md) with its separately drawn 16 px cut.
 The previous extension icons are retained byte-for-byte in `previous-push-p/extension/`,
 with SHA-256 hashes in `previous-push-p/SHA256.json`. Previous website icons are
 retained in `previous-push-p/website/`. The historical Push P logo kit below remains
@@ -42,11 +42,11 @@ Approved direction B, **Push P**, 2026-10-24. The arrow is a transparent counter
 
 ## Integration and rebuilding
 
-The extension paths `src/assets/icons/logo.svg` and `icon-16/32/48/128/1024.png` use Wingman. Both manifests, the popup and settings reference those PNG paths. The website also uses Wingman for `website/logo.svg`, its SVG/PNG/ICO favicons, touch icons and web-manifest icons. The SVG favicon and 16 px ICO frame use the independent small cut. The web manifest describes icons only; it does not add a service worker or offline behaviour.
+The extension paths `src/assets/icons/logo.svg` and `icon-16/32/48/128/1024.png` use Waddle. Render 16 and 32 px from `src/assets/icons/small.svg` and the larger sizes from `logo.svg` directly. Both manifests, the popup and settings reference those PNG paths. The website uses Wingman for `website/logo.svg`, its SVG/PNG/ICO favicons, touch icons and web-manifest icons. The SVG favicon and 16 px ICO frame use the independent small cut. The web manifest describes icons only; it does not add a service worker or offline behaviour.
 
 The SVGs under `source/` are authoritative. To change a master, render the six square masters (`symbol-color`, `symbol-small`, `symbol-white`, `app-icon`, `social-avatar`, `icon-maskable`) at **exactly 1024 × 1024**, with transparency and no added padding, into `digital/<name>-1024.png`. Render `horizontal-color.svg` at 1260 × 256 into `digital/horizontal-color.png`. Any conforming SVG renderer can be used; do not capture a tiny browser viewport, since browser minimum viewport sizes can silently change export dimensions.
 
-Then run `python3 docs/branding/export-icons.py` with Pillow available. This resamples the reviewed large renders into exact PNG dimensions with Lanczos filtering, writes the multi-size ICO, and updates the extension, website, web-icon bundle and size strip. Copy updated SVG masters to the runtime SVG paths as described above. Inspect the 16/32 px icons on both light and dark backgrounds. For mobile website previews, use an explicit browser context viewport (for example Playwright at 390 px), and assert `innerWidth` and the document width; headless command-line screenshots can otherwise crop a wider layout. `node scripts/validate-release.mjs` checks the shipped PNG dimensions and manifest references; `./scripts/build-chrome.sh` runs the complete release checks and packages the extension.
+Then run `python3 docs/branding/export-icons.py` with Pillow available. This resamples the reviewed large renders into exact PNG dimensions with Lanczos filtering, writes the multi-size ICO, and updates the website, web-icon bundle and size strip. Keep these exports separate from the extension masters. Inspect the 16/32 px icons on both light and dark backgrounds. For mobile website previews, use an explicit browser context viewport (for example Playwright at 390 px), and assert `innerWidth` and the document width; headless command-line screenshots can otherwise crop a wider layout. `node scripts/validate-release.mjs` checks the shipped PNG dimensions and manifest references; `./scripts/build-chrome.sh` runs the complete release checks and packages the extension.
 
 ## Review and provenance
 

@@ -1,1 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="12 12 232 232" width="256" height="256" role="img"><title>Push My Tabs — Wingman</title><g transform="translate(-8 0)" fill="#8167FF"><path d="M118 24C77 24 54 56 54 100C54 117 40 145 32 174L58 184C58 214 80 232 118 232C156 232 176 210 176 184V172H196V196L244 148L196 100V124H176V100C176 56 155 24 118 24Z"/><path fill="#FFFFFF" d="M118 78C105 61 82 69 82 96V132C82 143 74 163 74 181C74 204 92 212 118 212C144 212 158 204 158 181C158 163 150 143 150 132V96C150 69 129 61 118 78Z"/><circle cx="101" cy="104" r="9"/><circle cx="135" cy="104" r="9"/><path d="M102 129H132L117 144Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" role="img" aria-label="Push My Tabs" viewBox="0 0 128 128">
+<path d="M44 5H84Q123 5 123 44V84Q123 123 84 123H44Q5 123 5 84V44Q5 5 44 5Z" fill="#191437" stroke="#bc8cff" stroke-width="5"/>
+<g transform="translate(0 0)">
+<g fill="white">
+<ellipse cx="43" cy="62" rx="31" ry="31"/>
+<ellipse cx="85" cy="62" rx="31" ry="31"/>
+</g>
+<path fill="#ff8b00" d="M53 75H75L64 88Z"/>
+<g transform="rotate(-5 64 55)">
+<path fill="#5125c8" stroke="white" stroke-width="2" d="M13 44H115Q120 44 117 53L114 55C111 82 77 84 70 61Q64 48 58 61C51 84 17 82 14 55L11 53Q8 44 13 44Z"/>
+<path d="M79 52L85 58L79 64M92 52L98 58L92 64" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>
