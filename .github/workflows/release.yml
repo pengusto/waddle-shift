@@ -15,7 +15,7 @@ on:
         type: boolean
       publish_stores:
         description: "Submit to Chrome Web Store and Firefox Add-ons"
-        default: true
+        default: false
         type: boolean
 
 permissions:
@@ -126,7 +126,7 @@ jobs:
 
   chrome-store:
     needs: release
-    if: ${{ !inputs.prerelease && (github.event_name == 'push' || inputs.publish_stores) }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_stores && !inputs.prerelease }}
     runs-on: ubuntu-latest
     environment: chrome-web-store
     permissions:
@@ -175,7 +175,7 @@ jobs:
 
   firefox-store:
     needs: release
-    if: ${{ !inputs.prerelease && (github.event_name == 'push' || inputs.publish_stores) }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_stores && !inputs.prerelease }}
     runs-on: ubuntu-latest
     environment: firefox-addons
     permissions:

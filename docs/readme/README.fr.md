@@ -111,7 +111,7 @@ Pour une copie de développement Chrome chargée en permanence, sélectionnez `d
 
 ## Publication automatisée
 
-Lancez **Actions → Create release** sur `main`, saisissez la prochaine balise (par exemple `v1.3.0`) et laissez l’envoi aux boutiques activé. Le workflow prépare les versions et le journal, vérifie et construit les deux paquets, puis crée une publication GitHub. Après une connexion initiale des comptes, il envoie les mêmes paquets à Chrome et Firefox. Leur examen reste asynchrone. [Configuration et reprise](../releasing.md).
+Lancez **Actions → Create release** sur `main`, saisissez la prochaine balise (par exemple `v1.3.0`) et activez l’envoi aux boutiques uniquement si nécessaire. Le workflow prépare les versions et le journal, vérifie et construit les deux paquets, puis crée une publication GitHub. Après une connexion initiale des comptes, il envoie les mêmes paquets à Chrome et Firefox. Leur examen reste asynchrone. [Configuration et reprise](../releasing.md).
 
 Les versions balisées se trouvent sur [GitHub Releases](https://github.com/pengusto/waddle-shift/releases). Consultez [CONTRIBUTING.md](../../CONTRIBUTING.md) pour contribuer et [SECURITY.md](../../SECURITY.md) pour signaler une vulnérabilité en privé.
 

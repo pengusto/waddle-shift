@@ -134,7 +134,7 @@ Firefox 142 or newer, Bun 1.4.5, Node.js 22, `zip`, and `unzip` are required. Ru
 
 ## Automated release
 
-Run **Actions → Create release** on `main`, enter the next tag (for example `v1.3.0`), and leave store submission enabled. The workflow prepares versions and changelog, runs checks, builds both ZIPs, creates a GitHub release, and submits the same packages to Chrome and Firefox after a one-time account connection. A prepared `v*` tag also triggers the workflow. Ordinary source pushes only run CI.
+Pushing a prepared version tag creates a GitHub release with both ZIPs. To submit to Chrome and Firefox, run **Actions → Create release** on `main`, enter the tag and explicitly select **Submit to Chrome Web Store and Firefox Add-ons**. This option is off by default. Pre-releases always skip stores.
 
 Chrome uses API v2 and short-lived Google tokens; Firefox uses Mozilla's pinned client. Store reviews remain asynchronous. Missing access or rejected submissions stop explicitly. See [release setup and recovery](docs/releasing.md) and the [store media plan](docs/store-media.md).
 

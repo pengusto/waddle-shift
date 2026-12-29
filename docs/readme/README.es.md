@@ -111,7 +111,7 @@ Para una copia de desarrollo de Chrome, carga `dist/chrome-dev` una vez y actual
 
 ## Publicación automatizada
 
-Ejecuta **Actions → Create release** en `main`, introduce la siguiente etiqueta (por ejemplo `v1.3.0`) y mantén activado el envío a las tiendas. El flujo prepara versiones y registro de cambios, valida y construye ambos paquetes y crea una publicación en GitHub. Tras conectar las cuentas una vez, envía los mismos paquetes a Chrome y Firefox. La revisión de las tiendas es asíncrona. [Configuración y reintentos](../releasing.md).
+Ejecuta **Actions → Create release** en `main`, introduce la siguiente etiqueta (por ejemplo `v1.3.0`) y activa el envío a las tiendas solo si lo deseas. El flujo prepara versiones y registro de cambios, valida y construye ambos paquetes y crea una publicación en GitHub. Tras conectar las cuentas una vez, envía los mismos paquetes a Chrome y Firefox. La revisión de las tiendas es asíncrona. [Configuración y reintentos](../releasing.md).
 
 Las versiones etiquetadas están en [GitHub Releases](https://github.com/pengusto/waddle-shift/releases). Consulta [CONTRIBUTING.md](../../CONTRIBUTING.md) para colaborar y [SECURITY.md](../../SECURITY.md) para informar de una vulnerabilidad en privado.
 

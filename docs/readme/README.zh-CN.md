@@ -119,7 +119,7 @@ jq empty manifests/chrome.json manifests/firefox.json
 
 ## 自动发布
 
-在 `main` 上运行 **Actions → Create release**，输入下一个标签（如 `v1.3.0`），并保持商店提交选项启用。工作流会准备版本和变更日志、验证并构建两个包，然后创建 GitHub Release。一次性连接账号后，会将相同的包提交到 Chrome 和 Firefox。商店审核是异步进行的。[配置与重试](../releasing.md)。
+在 `main` 上运行 **Actions → Create release**，输入下一个标签（如 `v1.3.0`），仅在需要时手动启用商店提交选项。工作流会准备版本和变更日志、验证并构建两个包，然后创建 GitHub Release。一次性连接账号后，会将相同的包提交到 Chrome 和 Firefox。商店审核是异步进行的。[配置与重试](../releasing.md)。
 
 带标签的 Release 及对应的 Chrome 和 Firefox 归档位于 [GitHub Releases 页面](https://github.com/pengusto/waddle-shift/releases)。
 

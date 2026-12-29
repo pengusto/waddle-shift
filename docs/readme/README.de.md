@@ -119,7 +119,7 @@ Firefox 142 oder neuer, Node.js 22, `npx`, `zip` und `unzip` werden benötigt. D
 
 ## Automatisches Release
 
-Starte **Actions → Create release** auf `main`, gib das nächste Tag ein (zum Beispiel `v1.3.0`) und lass die Store-Einreichung aktiviert. Der Workflow aktualisiert Versionen und Changelog, prüft und baut beide Pakete und veröffentlicht einen GitHub-Release. Nach einmaliger Kontoverbindung reicht er dieselben Pakete bei Chrome und Firefox ein. Die Store-Prüfung bleibt asynchron. [Einrichtung und Wiederholung](../releasing.md).
+Starte **Actions → Create release** auf `main`, gib das nächste Tag ein (zum Beispiel `v1.3.0`) und aktiviere die standardmäßig ausgeschaltete Store-Einreichung nur bei Bedarf. Der Workflow aktualisiert Versionen und Changelog, prüft und baut beide Pakete und veröffentlicht einen GitHub-Release. Nach einmaliger Kontoverbindung reicht er dieselben Pakete bei Chrome und Firefox ein. Die Store-Prüfung bleibt asynchron. [Einrichtung und Wiederholung](../releasing.md).
 
 Getaggte Releases und die zugehörigen Chrome- und Firefox-Archive findest du auf der [GitHub-Releases-Seite](https://github.com/pengusto/waddle-shift/releases).
 

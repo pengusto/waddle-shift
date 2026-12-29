@@ -119,7 +119,7 @@ Firefox 142 以降、Node.js 22、`npx`、`zip`、`unzip` が必要です。ビ�
 
 ## リリースの自動化
 
-`main` で **Actions → Create release** を実行し、次のタグ（例：`v1.3.0`）を入力してストアへの送信を有効にします。ワークフローはバージョンと変更履歴を準備し、両パッケージを検証・ビルドして GitHub Release を作成します。アカウントを一度接続すると、同じパッケージを Chrome と Firefox に送信します。ストアの審査は非同期です。[設定と再実行](../releasing.md)。
+`main` で **Actions → Create release** を実行し、次のタグ（例：`v1.3.0`）を入力して必要な場合のみストアへの送信を有効にします。ワークフローはバージョンと変更履歴を準備し、両パッケージを検証・ビルドして GitHub Release を作成します。アカウントを一度接続すると、同じパッケージを Chrome と Firefox に送信します。ストアの審査は非同期です。[設定と再実行](../releasing.md)。
 
 タグ付き Release と対応する Chrome、Firefox のアーカイブは [GitHub Releases ページ](https://github.com/pengusto/waddle-shift/releases)にあります。
 

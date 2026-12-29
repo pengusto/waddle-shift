@@ -47,17 +47,17 @@ in `store-assets/penguin/v1.3.1/README.md`. Old media remains retained.
 No further upload is needed for these submitted packages. Wait for store decisions;
 verify the public downloadable version before reporting publication.
 
-The **Create release** GitHub Actions workflow prepares and publishes a release from `main`. Open **Actions → Create release → Run workflow**, enter the next tag (for example `v1.3.0`), and keep **Submit to Chrome Web Store and Firefox Add-ons** enabled. The workflow:
+The **Create release** GitHub Actions workflow prepares and publishes a release from `main`. Open **Actions → Create release → Run workflow**, enter the next tag (for example `v1.3.0`), and select **Submit to Chrome Web Store and Firefox Add-ons** only when submitting to stores. The checkbox defaults to off. The workflow:
 
 1. Updates both manifest versions and moves `Unreleased` to a dated changelog section when the requested version is new.
 2. Checks the tag, manifests and release notes, runs the test suite, builds both packages and lints Firefox.
 3. Commits prepared release metadata to `main` only after both builds pass. A concurrent branch update stops the push instead of overwriting work.
 4. Publishes a GitHub release with both ZIPs and SHA-256 checksums.
-5. Submits those exact packages to the existing Chrome and Firefox listings in independent jobs.
+5. Only on explicit manual opt-in for a stable release, submits those exact packages to the existing Chrome and Firefox listings in independent jobs.
 
 Store review is asynchronous. `PENDING_REVIEW`, `SUBMITTED`, and `APPROVED` are not proof that users have received an update. The job summary reports the API state; only a confirmed public version is reported as `PUBLISHED`. Browsers deliver approved store updates through their existing update mechanism.
 
-Pre-releases and runs with the store checkbox disabled create only a GitHub release. A pushed `v*` tag also runs the pipeline, but its commit must already contain matching versions and an empty `Unreleased` section. A repeat of a prepared release checks out its tag, preserving the release commit from the first attempt. Its source must match the existing GitHub release target. Re-running compares package bytes and never replaces public release assets; only temporary CI artifacts are recreated. Re-run only failed store jobs after resolving a failure.
+Pre-releases and runs with the store checkbox disabled create only a GitHub release. A pushed `v*` tag always skips both stores and creates a GitHub release only. For a tag push, its commit must already contain matching versions and an empty `Unreleased` section. A repeat of a prepared release checks out its tag, preserving the release commit from the first attempt. Its source must match the existing GitHub release target. Re-running compares package bytes and never replaces public release assets; only temporary CI artifacts are recreated. Re-run only failed store jobs after resolving a failure.
 
 For local preparation, `node scripts/prepare-release.mjs v1.3.0` updates the two manifests and changelog without committing, tagging, or publishing. Release notes always come from `CHANGELOG.md`.
 

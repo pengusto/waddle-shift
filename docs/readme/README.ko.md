@@ -111,7 +111,7 @@ Chrome 개발 사본은 `dist/chrome-dev`를 한 번 로드한 뒤 `./scripts/bu
 
 ## 자동 릴리스
 
-`main`에서 **Actions → Create release**를 실행하고 다음 태그(예: `v1.3.0`)를 입력한 뒤 스토어 제출을 켜 두세요. 워크플로는 버전과 변경 기록을 준비하고 두 패키지를 검증·빌드한 다음 GitHub Release를 만듭니다. 계정을 한 번 연결하면 같은 패키지를 Chrome과 Firefox에 제출합니다. 스토어 심사는 비동기입니다. [설정 및 재시도](../releasing.md).
+`main`에서 **Actions → Create release**를 실행하고 다음 태그(예: `v1.3.0`)를 입력한 뒤 필요한 경우에만 스토어 제출을 켜세요. 워크플로는 버전과 변경 기록을 준비하고 두 패키지를 검증·빌드한 다음 GitHub Release를 만듭니다. 계정을 한 번 연결하면 같은 패키지를 Chrome과 Firefox에 제출합니다. 스토어 심사는 비동기입니다. [설정 및 재시도](../releasing.md).
 
 태그된 릴리스는 [GitHub Releases](https://github.com/pengusto/waddle-shift/releases)에서 확인할 수 있습니다. 기여 방법은 [CONTRIBUTING.md](../../CONTRIBUTING.md), 비공개 취약점 신고 방법은 [SECURITY.md](../../SECURITY.md)를 참고하세요.
 

@@ -32,7 +32,7 @@ if ! gcloud iam workload-identity-pools describe "$pool_id" --location=global --
   gcloud iam workload-identity-pools create "$pool_id" --location=global --display-name='Waddle Shift releases' --project="$project_id"
 fi
 
-condition="assertion.repository_id == '$repo_id' && assertion.repository_owner_id == '$owner_id' && assertion.sub == '$subject_prefix:environment:chrome-web-store' && (assertion.workflow_ref == '$repo/.github/workflows/release.yml@refs/heads/main' || assertion.workflow_ref.startsWith('$repo/.github/workflows/release.yml@refs/tags/v')) && (assertion.event_name == 'push' || assertion.event_name == 'workflow_dispatch')"
+condition="assertion.repository_id == '$repo_id' && assertion.repository_owner_id == '$owner_id' && assertion.sub == '$subject_prefix:environment:chrome-web-store' && (assertion.workflow_ref == '$repo/.github/workflows/release.yml@refs/heads/main' || assertion.workflow_ref.startsWith('$repo/.github/workflows/release.yml@refs/tags/v')) && assertion.event_name == 'workflow_dispatch'"
 mapping='google.subject=assertion.sub,attribute.repository_id=assertion.repository_id,attribute.repository_owner_id=assertion.repository_owner_id,attribute.workflow_ref=assertion.workflow_ref,attribute.event_name=assertion.event_name'
 if gcloud iam workload-identity-pools providers describe "$provider_id" --workload-identity-pool="$pool_id" --location=global --project="$project_id" >/dev/null 2>&1; then
   existing_condition=$(gcloud iam workload-identity-pools providers describe "$provider_id" --workload-identity-pool="$pool_id" --location=global --project="$project_id" --format='value(attributeCondition)')

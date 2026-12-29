@@ -5,6 +5,16 @@ import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
+test('both stores require an explicit stable manual dispatch', async () => {
+  const workflow = await readFile('.github/workflows/release.yml', 'utf8');
+  assert.match(workflow, /publish_stores:\n +description: [^\n]+\n +default: false\n +type: boolean/);
+  for (const store of ['chrome-store', 'firefox-store']) {
+    const job = workflow.split('\n  ' + store + ':\n')[1].split(/\n  \S/)[0];
+    const guard = job.split('\n').find(line => line.startsWith('    if:'));
+    assert.equal(guard, "    if: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_stores && !inputs.prerelease }}");
+  }
+});
+
 async function setup(t, options = {}) {
   const dir = await mkdtemp(`${tmpdir()}/pmt-cloud-setup-`);
   t.after(() => rm(dir, {recursive:true, force:true}));
@@ -53,7 +63,8 @@ test('Cloud setup limits federation to this release workflow and creates no proj
   const create=calls.find(a=>a.includes('create-oidc'));
   assert.ok(create);
   const condition=create.find(a=>a.startsWith('--attribute-condition='));
-  for(const requirement of ["assertion.repository_id == '1309289503'","assertion.repository_owner_id == '106893073'",'repo:pengusto@106893073/waddle-shift@1309289503:environment:chrome-web-store','.github/workflows/release.yml@refs/heads/main','.github/workflows/release.yml@refs/tags/v',"assertion.event_name == 'push'","assertion.event_name == 'workflow_dispatch'"]) assert.ok(condition.includes(requirement),requirement);
+  assert.ok(!condition.includes("assertion.event_name == 'push'"));
+  for(const requirement of ["assertion.repository_id == '1309289503'","assertion.repository_owner_id == '106893073'",'repo:pengusto@106893073/waddle-shift@1309289503:environment:chrome-web-store','.github/workflows/release.yml@refs/heads/main','.github/workflows/release.yml@refs/tags/v',"assertion.event_name == 'workflow_dispatch'"]) assert.ok(condition.includes(requirement),requirement);
   assert.equal(condition.includes("assertion.sub == 'repo:pengusto/waddle-shift:"),false,'the live repository uses immutable OIDC subjects, not name-only subjects');
   const grant=calls.find(a=>a.includes('add-iam-policy-binding'));
   assert.equal(grant[0],'iam');
