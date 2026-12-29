@@ -1,0 +1,12 @@
+{
+  "name": "waddle-shift",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "build": "wxt build"
+  },
+  "devDependencies": {
+    "wxt": "0.21.5"
+  }
+}

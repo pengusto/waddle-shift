@@ -3,14 +3,14 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="../assets/banner-themes/air-traffic-mobile-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/push-my-tabs-air-traffic.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/banner-themes/air-traffic-light.png">
-  <img src="../assets/push-my-tabs-air-traffic.png" alt="Push My Tabs" width="100%">
+  <img src="../assets/push-my-tabs-air-traffic.png" alt="Waddle Shift" width="100%">
 </picture>
 
 [English](../../README.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md) · 日本語 · [Español](README.es.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md)
 
 > この翻訳は機械翻訳の支援を受けて作成され、母語話者による確認はまだ行われていません。内容に相違がある場合は、[英語版 README](../../README.md) を正とします。
 
-# Push My Tabs
+# Waddle Shift
 
 **タブの並びに合わせて切り替え、移動。**
 
@@ -21,7 +21,7 @@
 - [Chrome ウェブストア](https://chromewebstore.google.com/detail/bagfcickffpfkgecknaepmfleikeojik)：Chrome 127 以降
 - [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/push-my-tabs/)：Firefox 142 以降
 
-[ウェブサイト](https://pengusto.github.io/push-my-tabs/)
+[ウェブサイト](https://pengusto.github.io/waddle-shift/)
 
 ## 自分に合う操作へ
 
@@ -52,7 +52,7 @@ Chrome はウィンドウの形状からレイアウトを推定します。サ�
 
 アカウント、解析、広告、リモートコードはありません。設定はブラウザー内に保存されます。Chrome はローカルのレイアウトプロファイルに一時的な `activeTab` アクセスを使います。Firefox は `storage` と `browserSettings` を使い、ページデータは読み取りません。
 
-[プライバシー](../../PRIVACY.md) · [サポート](https://github.com/pengusto/push-my-tabs/issues) · [リリース](https://github.com/pengusto/push-my-tabs/releases) · [変更履歴](../../CHANGELOG.md)
+[プライバシー](../../PRIVACY.md) · [サポート](https://github.com/pengusto/waddle-shift/issues) · [リリース](https://github.com/pengusto/waddle-shift/releases) · [変更履歴](../../CHANGELOG.md)
 
 <details>
 <summary><strong>言語・開発・リリースの詳細</strong></summary>
@@ -65,7 +65,7 @@ Chrome と Firefox のリリースパッケージは、同じテスト済みソ�
 
 ## 言語
 
-Chrome と Firefox はブラウザーの表示言語から拡張機能の言語を自動選択します。設定ページで手動選択もできます。Push My Tabs は、英語、ドイツ語、スペイン語、フランス語、ブラジルポルトガル語、イタリア語、ポーランド語、トルコ語、日本語、簡体字中国語、アラビア語、ロシア語、ウクライナ語、クルド語（クルマンジー）、ダリー語に対応しています。未対応のブラウザー言語では英語を使用します。
+Chrome と Firefox はブラウザーの表示言語から拡張機能の言語を自動選択します。設定ページで手動選択もできます。Waddle Shift は、英語、ドイツ語、スペイン語、フランス語、ブラジルポルトガル語、イタリア語、ポーランド語、トルコ語、日本語、簡体字中国語、アラビア語、ロシア語、ウクライナ語、クルド語（クルマンジー）、ダリー語に対応しています。未対応のブラウザー言語では英語を使用します。
 
 ## Chrome でのローカルテスト
 
@@ -101,7 +101,7 @@ jq empty manifests/chrome.json manifests/firefox.json
 
 ## Chrome リリース
 
-Node.js 22、`zip`、`unzip` が必要です。クリーンなチェックアウトで次のコマンドを実行すると、すべてのチェックを行い、`dist/push-my-tabs-chrome-<version>.zip` を作成します。
+Node.js 22、`zip`、`unzip` が必要です。クリーンなチェックアウトで次のコマンドを実行すると、すべてのチェックを行い、`dist/waddle-shift-chrome-<version>.zip` を作成します。
 
 ```sh
 ./scripts/build-chrome.sh
@@ -121,7 +121,7 @@ Firefox 142 以降、Node.js 22、`npx`、`zip`、`unzip` が必要です。ビ�
 
 `main` で **Actions → Create release** を実行し、次のタグ（例：`v1.3.0`）を入力してストアへの送信を有効にします。ワークフローはバージョンと変更履歴を準備し、両パッケージを検証・ビルドして GitHub Release を作成します。アカウントを一度接続すると、同じパッケージを Chrome と Firefox に送信します。ストアの審査は非同期です。[設定と再実行](../releasing.md)。
 
-タグ付き Release と対応する Chrome、Firefox のアーカイブは [GitHub Releases ページ](https://github.com/pengusto/push-my-tabs/releases)にあります。
+タグ付き Release と対応する Chrome、Firefox のアーカイブは [GitHub Releases ページ](https://github.com/pengusto/waddle-shift/releases)にあります。
 
 参加方法は [CONTRIBUTING.md](../../CONTRIBUTING.md)、脆弱性を非公開で報告する方法は [SECURITY.md](../../SECURITY.md) を参照してください。
 
@@ -135,4 +135,4 @@ Firefox 142 以降、Node.js 22、`npx`、`zip`、`unzip` が必要です。ビ�
 
 ## 開発を支援
 
-Push My Tabs が役に立ったら、[私のオープンソース活動を支援](https://github.com/sponsors/pengusto)していただけます。
+Waddle Shift が役に立ったら、[私のオープンソース活動を支援](https://github.com/sponsors/pengusto)していただけます。

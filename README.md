@@ -3,16 +3,16 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="docs/assets/banner-themes/air-traffic-mobile-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/push-my-tabs-air-traffic.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-themes/air-traffic-light.png">
-  <img src="docs/assets/push-my-tabs-air-traffic.png" alt="Push My Tabs — Tabs that follow your direction." width="100%">
+  <img src="docs/assets/push-my-tabs-air-traffic.png" alt="Waddle Shift — Tabs that follow your direction." width="100%">
 </picture>
 
 English · [Deutsch](docs/readme/README.de.md) · [简体中文](docs/readme/README.zh-CN.md) · [日本語](docs/readme/README.ja.md) · [Español](docs/readme/README.es.md) · [한국어](docs/readme/README.ko.md) · [Português (Brasil)](docs/readme/README.pt-BR.md) · [Français](docs/readme/README.fr.md)
 
-# Push My Tabs
+# Waddle Shift
 
 <p align="center"><strong>Switch and move tabs the way they appear.</strong><br>Layout-aware keyboard shortcuts and quick tab actions for Chrome and Firefox.</p>
 
-<p align="center"><a href="https://chromewebstore.google.com/detail/bagfcickffpfkgecknaepmfleikeojik"><strong>Install for Chrome ↗</strong></a> · <a href="https://addons.mozilla.org/firefox/addon/push-my-tabs/"><strong>Install for Firefox ↗</strong></a> · <a href="https://pengusto.github.io/push-my-tabs/">Website</a></p>
+<p align="center"><a href="https://chromewebstore.google.com/detail/bagfcickffpfkgecknaepmfleikeojik"><strong>Install for Chrome ↗</strong></a> · <a href="https://addons.mozilla.org/firefox/addon/push-my-tabs/"><strong>Install for Firefox ↗</strong></a> · <a href="https://pengusto.github.io/waddle-shift/">Website</a></p>
 
 <p align="center">Chrome 127+ · Firefox 142+</p>
 
@@ -50,6 +50,8 @@ The adaptive preset maps the four direction commands to your tab layout, so swit
 3. Open **Shortcut bindings** to edit assignments directly in Firefox or open Chrome’s shortcut editor. Actual bindings use Mac symbols or Windows/Linux labels automatically.
 4. Set or adjust your shortcuts in your browser. Start with the adaptive preset; choose a manual layout if automatic detection does not match your setup.
 
+In Chromium, the popup counts the four directions, browser back and forward, and new tab after the current tab. Hover over the count to see missing actions or click it to open the browser shortcut editor. When switching from the store version to a local build, disable the old copy first. Check all seven bindings under Waddle Shift because the two installations have separate IDs.
+
 The popup distinguishes **Natively detected**, **Automatically estimated**, and **Manually set** layouts. Chrome estimates from window geometry; an open side panel can affect the result. Firefox 142+ reads its vertical-tabs setting directly. Zen uses its own tab bar, so its inherited Firefox setting is ignored: confirm the estimated layout or choose a manual layout. Saved confirmations are shown as manually set.
 
 In **Layout**, confirmations now default to **All sites with this browser layout**. Confirm horizontal and vertical arrangements as needed; Automatic mode reuses the matching confirmation on other tabs when a command runs or the popup opens. Small measurement changes are allowed, but conflicting nearby confirmations and measurements near the estimation thresholds require confirmation. Larger unknown changes may also require confirmation. This is a conservative geometry estimate, not Chrome's native orientation setting or a live orientation-change event. Existing site/path exceptions stay scoped and take precedence; they are not automatically made global. A new shared confirmation also updates any matching exception for the current site/path so it takes effect immediately.
@@ -59,7 +61,7 @@ In **Layout**, confirmations now default to **All sites with this browser layout
 No accounts, analytics, advertising, or remote code. Settings stay in your browser.
 Chrome uses temporary `activeTab` access after a shortcut or popup action for local layout profiles. Firefox uses `storage` and `browserSettings` without reading page data.
 
-[Privacy](PRIVACY.md) · [Support](https://github.com/pengusto/push-my-tabs/issues) · [Releases](https://github.com/pengusto/push-my-tabs/releases) · [Changelog](CHANGELOG.md)
+[Privacy](PRIVACY.md) · [Support](https://github.com/pengusto/waddle-shift/issues) · [Releases](https://github.com/pengusto/waddle-shift/releases) · [Changelog](CHANGELOG.md)
 
 <details>
 <summary><strong>Languages, development, testing & release details</strong></summary>
@@ -68,19 +70,26 @@ Chrome uses temporary `activeTab` access after a shortcut or popup action for lo
 
 Chrome and Firefox release packages share the same tested source. Firefox 142 or newer uses the browser's exact vertical-tabs setting and lets users edit supported command shortcuts directly in the settings page.
 
+The Shift popup shows the current tab position, window number and available group count. Move the current tab one position along its strip or send it to a new window. These direct controls work independently of your keyboard preset and stop at pinned boundaries. The two shortcut rows keep their assigned actions. Expand More actions for the remaining directions and commands. Select the layout indicator in the header to change the tab arrangement.
+
+In Rules, choose Playful or Premium Minimal and System, Light or Dark. Both preferences are stored locally. New installations start with Playful and follow the system color scheme.
+
+In the popup, use the shortcut button in Navigation to jump directly to the direction keys. The equivalent button in TabLoop opens its own bindings. The options page also supports `#direction-shortcuts` and `#recent-shortcuts` links and moves keyboard focus to the selected group.
+
 The popup and full settings page share the same five views. Navigation offers the four direction actions and additional tab/window commands. TabLoop cycles through recently used open tabs without a browsing-history list. Layout manages automatic/manual orientation and saved confirmations. Shortcut bindings contains all commands, presets, and custom mappings. Settings contains language, wrapping, close behavior, and private-window access.
 
 **Shortcut bindings** shows each supported function's actual assignment, whether it is assigned, and a separately labelled recommendation or **No standard recommendation**. The count refreshes when you return from Chrome's shortcut editor. TabLoop bindings appear first and start expanded; directions and the remaining optional actions follow. Recommendations never change bindings merely by being displayed. The curated starting set is the four direction commands, TabLoop forward/reverse (`Option+S` / `Option+Shift+S` on Mac, `Alt+S` / `Alt+Shift+S` elsewhere), and new-tab-after (`Option+T` / `Alt+T`). Fast TabLoop, browser history and other less common actions deliberately have no standard suggestion. Firefox can apply individual suggestions directly; Chrome requires its browser-managed shortcut editor. Recommendations are not a guarantee against another extension, browser, system or website shortcut, and the extension cannot enumerate other extensions' assignments.
 
 ## Languages
 
-Chrome and Firefox automatically select the extension language from the browser UI locale. The settings page also offers a manual language override. Push My Tabs includes English, German, Spanish, French, Brazilian Portuguese, Italian, Polish, Turkish, Japanese, Simplified Chinese, Arabic, Russian, Ukrainian, Kurdish (Kurmanji), and Dari Persian. Unsupported browser locales fall back to English.
+Chrome and Firefox automatically select the extension language from the browser UI locale. The settings page also offers a manual language override. Waddle Shift includes English, German, Spanish, French, Brazilian Portuguese, Italian, Polish, Turkish, Japanese, Simplified Chinese, Arabic, Russian, Ukrainian, Kurdish (Kurmanji), and Dari Persian. Unsupported browser locales fall back to English.
 
 ## Local Chrome test
 
-From the repository root, with Node.js 22, `zip`, and `unzip` available (no package-install step):
+From the repository root, with Bun 1.4.5, Node.js 22, `zip`, and `unzip` available:
 
 ```sh
+bun install --frozen-lockfile
 ./scripts/build-chrome-dev.sh
 ```
 
@@ -106,7 +115,7 @@ jq empty manifests/chrome.json manifests/firefox.json
 
 ## Chrome release
 
-Node.js 22, `zip`, and `unzip` are required. From a clean checkout, one command runs all checks and creates `dist/push-my-tabs-chrome-<version>.zip`:
+Bun 1.4.5, Node.js 22, `zip`, and `unzip` are required. Run `bun install --frozen-lockfile` first. The build runs all checks and creates `dist/waddle-shift-chrome-<version>.zip`:
 
 ```sh
 ./scripts/build-chrome.sh
@@ -117,7 +126,7 @@ For a permanently loaded development copy, select `dist/chrome-dev` once in
 
 ## Firefox release
 
-Firefox 142 or newer, Node.js 22, `npx`, `zip`, and `unzip` are required. The build runs pinned Mozilla `web-ext` lint. The Firefox package requests only `storage` and `browserSettings`; it declares that no data is collected or transmitted.
+Firefox 142 or newer, Bun 1.4.5, Node.js 22, `zip`, and `unzip` are required. Run `bun install --frozen-lockfile` first. The build runs pinned Mozilla `web-ext` lint. The Firefox package requests only `storage` and `browserSettings`; it declares that no data is collected or transmitted.
 
 ```sh
 ./scripts/build-firefox.sh
@@ -129,9 +138,9 @@ Run **Actions → Create release** on `main`, enter the next tag (for example `v
 
 Chrome uses API v2 and short-lived Google tokens; Firefox uses Mozilla's pinned client. Store reviews remain asynchronous. Missing access or rejected submissions stop explicitly. See [release setup and recovery](docs/releasing.md) and the [store media plan](docs/store-media.md).
 
-Tagged releases and their matching Chrome and Firefox archives are available on the [GitHub Releases page](https://github.com/pengusto/push-my-tabs/releases).
+Tagged releases and their matching Chrome and Firefox archives are available on the [GitHub Releases page](https://github.com/pengusto/waddle-shift/releases).
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) to work on Push My Tabs and [SECURITY.md](SECURITY.md) to report a vulnerability privately.
+See [CONTRIBUTING.md](CONTRIBUTING.md) to work on Waddle Shift and [SECURITY.md](SECURITY.md) to report a vulnerability privately.
 
 The extension uses no host permissions, content scripts, accounts, analytics, advertising, or remote code. Chrome's `activeTab` permission temporarily exposes only the current tab after a shortcut or popup action, allowing local geometry profiles for its origin or exact path. Firefox does not request that permission or read page data.
 
@@ -139,7 +148,7 @@ The extension uses no host permissions, content scripts, accounts, analytics, ad
 
 ## Support development
 
-If Push My Tabs makes browsing easier for you, you can [support my open-source work](https://github.com/sponsors/pengusto). Your support helps me maintain the extension, test browser compatibility, and improve documentation.
+If Waddle Shift makes browsing easier for you, you can [support my open-source work](https://github.com/sponsors/pengusto). Your support helps me maintain the extension, test browser compatibility, and improve documentation.
 
 ## Brand assets
 

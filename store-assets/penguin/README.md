@@ -4,6 +4,7 @@ Artwork refresh, 2026-10-23. Original store files and UI screenshots are preserv
 
 ## Exports
 
+- `v1.3.0-de/`: current five-view interface cards, finished silent product walkthrough, poster, review gallery, and verification. See its README for scope and source details.
 - `promo/push-my-tabs-440x280.png`: compact promotional tile.
 - `promo/push-my-tabs-1400x560.png` and `.jpg`: wide promotional image and social-preview candidate.
 - `promo/small-source.png` and `wide-source.png`: generated source artwork.

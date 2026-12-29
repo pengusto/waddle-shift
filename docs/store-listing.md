@@ -1,10 +1,10 @@
-# Push My Tabs store listing
+# Waddle Shift store listing
 
 ## URLs
 
-- Privacy: https://github.com/pengusto/push-my-tabs/blob/main/PRIVACY.md
-- Support: https://github.com/pengusto/push-my-tabs/issues
-- Source code: https://github.com/pengusto/push-my-tabs
+- Privacy: https://github.com/pengusto/waddle-shift/blob/main/PRIVACY.md
+- Support: https://github.com/pengusto/waddle-shift/issues
+- Source code: https://github.com/pengusto/waddle-shift
 
 ## English
 
@@ -14,7 +14,7 @@ Switch and move tabs with directional shortcuts that follow horizontal or vertic
 
 ### Full description
 
-Push My Tabs gives browser-managed arrow-key shortcuts a direction that matches your tab layout.
+Waddle Shift gives browser-managed arrow-key shortcuts a direction that matches your tab layout.
 
 - Switch to the previous or next tab.
 - Move the active tab backward or forward.
@@ -27,9 +27,9 @@ Push My Tabs gives browser-managed arrow-key shortcuts a direction that matches 
 
 Chrome does not expose its tab-strip orientation to extensions. Automatic mode therefore uses browser-window geometry and can mistake an open side panel for vertical tabs. If that happens, choose Horizontal or Vertical in the popup. Firefox reads the browser's official vertical-tabs setting instead. Zen has its own tab bar, so its inherited Firefox value is ignored: confirm the estimate or choose a manual layout. The interface distinguishes native detection, estimates, and manually set layouts.
 
-Push My Tabs is free, advertising-free, local-only, and open source under the MIT License. It has no accounts, analytics, telemetry, remote code, host permissions, or content scripts. It reads the active site's origin or exact path only after a shortcut or popup action to apply a local geometry profile; it does not read page content, query parameters, fragments, or browsing history. Only extension settings are stored in local browser storage.
+Waddle Shift is free, advertising-free, local-only, and open source under the MIT License. It has no accounts, analytics, telemetry, remote code, host permissions, or content scripts. It reads the active site's origin or exact path only after a shortcut or popup action to apply a local geometry profile; it does not read page content, query parameters, fragments, or browsing history. Only extension settings are stored in local browser storage.
 
-Support: https://github.com/pengusto/push-my-tabs/issues
+Support: https://github.com/pengusto/waddle-shift/issues
 
 ### Permission explanations
 
@@ -39,7 +39,7 @@ Support: https://github.com/pengusto/push-my-tabs/issues
 
 **Firefox — `storage`:** Saves the same extension settings locally in the browser.
 
-**Firefox — `browserSettings`:** Reads Firefox's official vertical-tabs setting so Automatic mode can select the correct horizontal or vertical mapping. Push My Tabs does not change browser settings.
+**Firefox — `browserSettings`:** Reads Firefox's official vertical-tabs setting so Automatic mode can select the correct horizontal or vertical mapping. Waddle Shift does not change browser settings.
 
 ### Reviewer instructions
 
@@ -59,7 +59,7 @@ Wechsle und verschiebe Tabs mit Richtungstasten passend zu horizontalen oder ver
 
 ### Vollständige Beschreibung
 
-Push My Tabs gibt browserverwalteten Richtungstasten eine Belegung, die zum sichtbaren Tab-Layout passt.
+Waddle Shift gibt browserverwalteten Richtungstasten eine Belegung, die zum sichtbaren Tab-Layout passt.
 
 - Zum vorherigen oder nächsten Tab wechseln.
 - Den aktiven Tab zurück oder vor verschieben.
@@ -72,9 +72,9 @@ Push My Tabs gibt browserverwalteten Richtungstasten eine Belegung, die zum sich
 
 Chrome stellt Erweiterungen die Ausrichtung der Tab-Leiste nicht bereit. Der automatische Modus nutzt deshalb die Geometrie des Browserfensters und kann eine geöffnete Seitenleiste mit vertikalen Tabs verwechseln. In diesem Fall lässt sich im Popup Horizontal oder Vertikal fest vorgeben. Firefox liest stattdessen die offizielle Browser-Einstellung für vertikale Tabs. Zen nutzt eine eigene Tab-Leiste; sein geerbter Firefox-Wert wird ignoriert. Bestätige dort die Schätzung oder wähle eine manuelle Anordnung. Die Oberfläche unterscheidet native Erkennung, Schätzung und manuelle Festlegung.
 
-Push My Tabs ist kostenlos, werbefrei, lokal und unter der MIT-Lizenz quelloffen. Es gibt keine Konten, Analysen, Telemetrie, extern geladenen Code, Host-Berechtigungen oder Content-Skripte. Origin oder exakter Pfad des aktiven Tabs werden nur nach einem Shortcut oder dem Öffnen des Popups gelesen, um ein lokales Geometrieprofil anzuwenden. Seiteninhalte, Query-Parameter, Fragmente und Browserverlauf werden nicht gelesen. Nur Erweiterungseinstellungen werden lokal gespeichert.
+Waddle Shift ist kostenlos, werbefrei, lokal und unter der MIT-Lizenz quelloffen. Es gibt keine Konten, Analysen, Telemetrie, extern geladenen Code, Host-Berechtigungen oder Content-Skripte. Origin oder exakter Pfad des aktiven Tabs werden nur nach einem Shortcut oder dem Öffnen des Popups gelesen, um ein lokales Geometrieprofil anzuwenden. Seiteninhalte, Query-Parameter, Fragmente und Browserverlauf werden nicht gelesen. Nur Erweiterungseinstellungen werden lokal gespeichert.
 
-Support: https://github.com/pengusto/push-my-tabs/issues
+Support: https://github.com/pengusto/waddle-shift/issues
 
 ### Erklärungen der Berechtigungen
 
@@ -84,7 +84,7 @@ Support: https://github.com/pengusto/push-my-tabs/issues
 
 **Firefox — `storage`:** Speichert dieselben Erweiterungseinstellungen lokal im Browser.
 
-**Firefox — `browserSettings`:** Liest die offizielle Firefox-Einstellung für vertikale Tabs, damit der automatische Modus die passende horizontale oder vertikale Zuordnung wählen kann. Push My Tabs verändert keine Browser-Einstellungen.
+**Firefox — `browserSettings`:** Liest die offizielle Firefox-Einstellung für vertikale Tabs, damit der automatische Modus die passende horizontale oder vertikale Zuordnung wählen kann. Waddle Shift verändert keine Browser-Einstellungen.
 
 ### Hinweise für die Prüfung
 

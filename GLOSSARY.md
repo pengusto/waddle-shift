@@ -1,11 +1,11 @@
-# Push My Tabs
+# Waddle Shift
 
 This context describes how users navigate and rearrange browser tabs with layout-aware keyboard shortcuts.
 
 ## Language
 
 **TabLoop**:
-Push My Tabs’ function for cycling through recently used open tabs across windows, with normal, reverse, and quick commands. It does not show or store a browsing-history list.
+Waddle Shift’ function for cycling through recently used open tabs across windows, with normal, reverse, and quick commands. It does not show or store a browsing-history list.
 _Avoid_: CLUT (the name of a separate extension), history, recently closed tabs
 
 **Shortcut Display**:

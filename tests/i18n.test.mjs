@@ -12,6 +12,10 @@ const locales = Object.fromEntries(await Promise.all(localeNames.map(async (loca
 const fallbackKeys = Object.keys(locales.en).sort();
 
 for (const [locale, messages] of Object.entries(locales)) {
+  for (const key of ["extensionName", "actionTitle"]) {
+    assert.equal(messages[key].message, "Waddle Shift", locale + "." + key);
+  }
+  assert.ok(messages.optionsTitle.message.includes("Waddle Shift"), locale);
   assert.deepEqual(Object.keys(messages).sort(), fallbackKeys, `${locale} must contain the fallback key set`);
   for (const [name, value] of Object.entries(messages)) {
     assert.equal(typeof value.message, "string", `${locale}.${name} must have a message`);
@@ -69,6 +73,7 @@ assert.equal(resolveLocale("en-US"), "en");
 assert.equal(resolveLocale("nl-NL"), "en");
 await initializeI18n("browser");
 assert.equal(message("layoutModeLabel"), "Globaler Modus");
+assert.equal(message("shiftPosition", [4, 12]), "Tab 4 von 12");
 assert.equal(message("layoutDetected", "Vertikal"), "Nativ erkannt: Vertikal");
 await initializeI18n("en");
 assert.equal(message("layoutModeLabel"), "Global mode");

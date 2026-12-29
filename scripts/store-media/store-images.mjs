@@ -22,7 +22,7 @@ try {
   for (const view of views) {
     const screen = await data(`brag-output/composition/assets/screens/${view.id}.png`);
     const extra = view.id === 'shortcuts' ? '<div class="keys"><span>Mac</span><kbd>⌥⇧→</kbd><span>Windows</span><kbd>Alt+Shift+→</kbd><span>Linux</span><kbd>Alt+Shift+→</kbd></div><div class="example">Darstellungsbeispiel · Belegungen frei wählbar</div>' : `<div class="accent">${view.accent}</div>`;
-    const html = `<!doctype html><html lang="de"><meta charset="utf-8"><title>Push My Tabs — ${view.note}</title><style>${style}</style><div class="canvas"><div class="copy"><div class="identity"><img src="${logo}" alt="">Push My Tabs</div><h1>${view.title}</h1><p>${view.body}</p>${extra}</div><div class="panel"><img src="${screen}" alt="${view.note} — echte Chrome-Aufnahme"></div><div class="footer"><span>Für Chrome & Firefox</span><span>${view.note}</span></div></div></html>`;
+    const html = `<!doctype html><html lang="de"><meta charset="utf-8"><title>Waddle Shift — ${view.note}</title><style>${style}</style><div class="canvas"><div class="copy"><div class="identity"><img src="${logo}" alt="">Waddle Shift</div><h1>${view.title}</h1><p>${view.body}</p>${extra}</div><div class="panel"><img src="${screen}" alt="${view.note} — echte Chrome-Aufnahme"></div><div class="footer"><span>Für Chrome & Firefox</span><span>${view.note}</span></div></div></html>`;
     await writeFile(`${out}/${view.id}.html`, html);
     await page.setContent(html);
     await page.evaluate(()=>document.fonts.ready);

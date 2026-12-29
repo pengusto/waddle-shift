@@ -1,4 +1,4 @@
-# Push My Tabs review rules
+# Waddle Shift review rules
 
 ## Review signal
 

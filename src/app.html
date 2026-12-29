@@ -1,22 +1,29 @@
 <div class="app-shell">
-  <nav class="rail" aria-label="Push My Tabs">
-    <img class="brand-mark" src="assets/icons/icon-32.png" alt="Push My Tabs" width="28" height="28">
-    <button type="button" data-view="navigation" data-icon="navigation" data-label="navigationHeading"></button>
-    <button type="button" data-view="tabloop" data-icon="clock" data-label="recentTabsHeading"></button>
-    <button type="button" data-view="layout" data-icon="layout" data-label="layoutHeading"></button>
-    <button type="button" data-view="shortcuts" data-icon="keyboard" data-label="shortcutsViewHeading"></button>
-    <button type="button" data-view="settings" data-icon="settings" data-label="settingsHeading"></button>
+  <nav class="rail" aria-label="Shift">
+    <button type="button" data-view="navigation" data-icon="navigation" data-label="shiftMove"><span data-i18n="shiftMove"></span></button>
+    <button type="button" data-view="tabloop" data-icon="clock" data-label="recentTabsHeading"><span data-i18n="recentTabsHeading"></span></button>
+    <button type="button" data-view="layout" data-label="layoutHeading"><span id="layout-indicator"></span></button>
+    <button type="button" data-view="shortcuts" data-icon="keyboard" data-label="shiftKeys"><span data-i18n="shiftKeys"></span></button>
+    <button type="button" data-view="settings" data-icon="settings" data-label="shiftRules"><span data-i18n="shiftRules"></span></button>
   </nav>
+  <header class="shift-head"><img class="brand-mark" src="assets/icons/icon-32.png" alt="" width="27" height="27">Shift</header>
   <main class="workspace">
-    <header class="app-header"><span class="wordmark">Push My Tabs</span><h1 id="view-heading" tabindex="-1"></h1></header>
+    <h1 id="view-heading" tabindex="-1"></h1>
     <aside id="incognito-warning" class="notice warning" hidden><p data-i18n="incognitoWarning"></p><button type="button" class="text-button" data-open-permissions data-i18n="openExtensionSettings"></button></aside>
     <section class="view" data-page="navigation" aria-labelledby="view-heading">
-      <p id="detected" class="layout-status" role="status"></p>
+      <p id="detected" class="sr-only" role="status"></p>
+      <div class="shift-hero">
+        <svg class="wave" viewBox="0 0 344 34" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" opacity=".29" d="M0 21Q37 4 91 17T205 15T344 3V34H0"/><path fill="currentColor" opacity=".4" d="M0 27Q52 16 101 29T219 20T344 24V34H0"/></svg>
+        <img class="scene" src="assets/shift.svg" alt="">
+        <h2 id="tab-position"></h2><small id="window-position"></small>
+      </div>
       <div id="confirmation-notice" class="notice" hidden><p id="mapping-context"></p><button class="text-button" type="button" data-go="layout" data-i18n="layoutNeedsConfirmation"></button></div>
+      <div id="shift-moves"></div>
       <div id="mapping-preview" class="action-list"></div>
-      <button type="button" id="setup-shortcuts" class="text-button" data-go="shortcuts"><span data-icon="edit"></span><span data-i18n="changeShortcuts"></span></button>
-      <details class="section-details"><summary data-i18n="moreActions"></summary><div id="quick-actions" class="action-list"></div></details>
-      <p id="direction-shortcut-status" class="quiet" role="status"></p>
+      <div id="primary-move"></div>
+      <button type="button" id="missing-shortcuts" class="text-button" hidden><span></span><span aria-hidden="true">↗</span></button>
+      <button type="button" id="setup-shortcuts" class="text-button" data-go="shortcuts" data-group="direction-shortcuts"><span data-i18n="changeShortcuts"></span></button>
+      <details id="more-actions" class="section-details"><summary data-i18n="moreActions"></summary><div id="other-directions" class="action-list"></div><div id="quick-actions" class="action-list"></div><p id="direction-shortcut-status" class="quiet" role="status"></p></details>
     </section>
     <section class="view" data-page="tabloop" hidden aria-labelledby="view-heading">
       <p data-i18n="recentTabsHelp"></p>
@@ -52,7 +59,7 @@
       <button id="shortcut-settings" type="button" class="primary" data-i18n="editInChrome"></button>
       <p id="shortcut-help" class="quiet"></p>
       <details id="recent-shortcuts" class="section-details" open><summary data-i18n="recentTabsHeading"></summary><div id="recent-commands"></div></details>
-      <h2 class="shortcut-group-title" data-i18n="currentMapping"></h2>
+      <h2 id="direction-shortcuts" tabindex="-1" class="shortcut-group-title" data-i18n="currentMapping"></h2>
       <div id="shortcuts"></div>
       <details id="optional-shortcuts" class="section-details"><summary data-i18n="shortcutsHeading"></summary><div id="optional-commands"></div></details>
       <details class="section-details" id="preset-settings"><summary data-i18n="currentMapping"></summary>
@@ -62,6 +69,11 @@
       <p id="key-legend" class="quiet"></p>
     </section>
     <section class="view" data-page="settings" hidden aria-labelledby="view-heading">
+      <div class="appearance">
+        <label class="field"><span data-i18n="shiftStyle"></span><select id="appearance"><option value="playful">Playful</option><option value="minimal">Premium Minimal</option></select></label>
+        <label class="field"><span data-i18n="shiftTheme"></span><select id="theme"><option value="system" data-i18n="shiftSystem"></option><option value="light" data-i18n="shiftLight"></option><option value="dark" data-i18n="shiftDark"></option></select></label>
+      </div>
+      <button type="button" class="text-button" data-go="layout"><span data-icon="layout"></span><span data-i18n="layoutHeading"></span></button>
       <label class="field"><span data-i18n="languageLabel"></span><select id="language"></select></label>
       <label class="setting-row"><span><strong data-i18n="tabSwitchingLabel"></strong><small data-i18n="wrapSwitchingLabel"></small></span><input id="wrap" type="checkbox" role="switch"></label>
       <label class="field"><span data-i18n="closeDirectionLabel"></span><select id="close-direction"><option value="browser" data-i18n="closeDirectionBrowser"></option><option value="backward" data-i18n="closeDirectionBackward"></option><option value="forward" data-i18n="closeDirectionForward"></option></select></label>

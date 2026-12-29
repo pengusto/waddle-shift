@@ -19,7 +19,7 @@ assert.deepEqual(firefox.browser_specific_settings, {
   }
 });
 for (const manifest of [chrome, firefox]) {
-  assert.equal(manifest.homepage_url, "https://github.com/pengusto/push-my-tabs");
+  assert.equal(manifest.homepage_url, "https://github.com/pengusto/waddle-shift");
   const { homepage_url, ...executableManifest } = manifest;
   assert.doesNotMatch(JSON.stringify(executableManifest), /https?:\/\//, "manifest must not introduce remote resources");
   assert.equal(manifest.manifest_version, 3);
@@ -62,7 +62,7 @@ for (const [path, size] of Object.entries({
 
 for (const file of [
 
-  "src/options.html", "src/popup.html", "src/styles.css",
+  "src/options.html", "src/popup.html", "src/styles.css", "src/assets/shift.svg",
   "src/api.js", "src/background.js", "src/i18n.js", "src/layout.js",
   "src/options.js", "src/popup.js", "src/ui.js", "src/app.js", "src/app.html", "src/shortcuts.js", "src/icons.js"
 ]) {

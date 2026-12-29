@@ -28,7 +28,7 @@ if (shots) await mkdir(shots, { recursive: true });
 
 
 async function pageFor(browser, kind, locale, options = {}) {
-  const page = await browser.newPage({ viewport: { width: 400, height: 560 } });
+  const page = await browser.newPage({ viewport: { width: 380, height: 548 } });
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.addInitScript(({ kind, locale, options, manifest, base }) => {
@@ -57,7 +57,16 @@ async function pageFor(browser, kind, locale, options = {}) {
         getManifest: () => manifest,
         getPlatformInfo: async () => ({ os }),
         getBrowserInfo: async () => options.zen ? ({ name: "Firefox", zen: { version: "1.23.4b" } }) : ({ name: "Firefox" }),
-        sendMessage: async details => { __messages.push(details); return __failCommand ? { ok: false, error: "Unavailable" } : { ok: true }; }
+        sendMessage: async details => {
+          __messages.push(details);
+          if (__failCommand) return { ok: false, error: "Unavailable" };
+          if (options.moveTabs && (details.command === "move-forward" || details.command === "move-backward")) {
+            const index = tabs.findIndex(tab => tab.id === details.targetTabId);
+            const next = index + (details.command === "move-forward" ? 1 : -1);
+            if (index >= 0 && next >= 0 && next < tabs.length) [tabs[index], tabs[next]] = [tabs[next], tabs[index]];
+          }
+          return { ok: true };
+        }
       },
       extension: { isAllowedIncognitoAccess: async () => false },
       action: { setBadgeText: async () => {} },
@@ -99,6 +108,16 @@ async function shot(page, name) {
 async function noOverflow(page) {
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth && document.querySelector('.workspace').scrollWidth <= document.querySelector('.workspace').clientWidth + 1), true);
 }
+async function checkDirectionJump(page) {
+  await page.waitForSelector('#direction-shortcuts:focus');
+  assert.equal(new URL(page.url()).hash, '#direction-shortcuts');
+  assert.equal(await page.evaluate(() => {
+    const viewport = document.querySelector('.workspace').getBoundingClientRect();
+    const heading = document.querySelector('#direction-shortcuts').getBoundingClientRect();
+    const first = document.querySelector('#shortcuts .shortcut-row').getBoundingClientRect();
+    return heading.top >= viewport.top - 1 && first.bottom <= Math.min(innerHeight, viewport.bottom) + 1;
+  }), true, 'direction heading and first binding are visible together');
+}
 try {
   for (const [kind, engine] of [["chrome", chromium], ["firefox", firefox]]) {
     const browser = await engine.launch({ headless: true });
@@ -107,7 +126,55 @@ try {
       await ready(page);
       assert.equal(await page.locator('.rail [data-view]').count(), 5);
       assert.match(await page.locator('#detected').textContent(), kind === "chrome" ? /Automatisch geschätzt: Horizontal/ : /Nativ erkannt: Vertikal/);
-      assert.equal(await page.locator('#mapping-preview kbd').first().textContent(), '⌘←');
+      assert.equal(await page.locator('#mapping-preview kbd').first().textContent(), kind === 'chrome' ? '⌘←' : '⌘↑');
+      assert.equal(await page.locator('#tab-position').textContent(), 'Tab 1 von 3');
+      assert.equal(await page.locator('#shift-moves [data-move="move-backward"]').isDisabled(), true);
+      assert.equal(await page.locator('#primary-move button').textContent(), kind === 'chrome' ? 'Nach rechts verschieben' : 'Nach unten verschieben');
+      assert.equal(await page.locator('html').getAttribute('data-appearance'), 'playful');
+      assert.equal(await page.locator('html').getAttribute('data-theme'), 'system');
+      await page.waitForFunction(() => document.querySelector('.scene').naturalWidth > 0);
+      await page.locator('#primary-move button').click();
+      await page.waitForFunction(() => __closed);
+      assert.deepEqual(await page.evaluate(() => __messages.at(-1)), { type: 'run-command', command: 'move-forward', targetTabId: 1 });
+      await page.evaluate(() => { __closed = false; });
+      const { page: optionsPage } = await pageFor(browser, kind, "de", { moveTabs: true });
+      await ready(optionsPage, "options.html#navigation");
+      await optionsPage.locator('#shift-moves [data-move="move-forward"]').click();
+      await optionsPage.getByText('Tab 2 von 3').waitFor();
+      assert.equal(await optionsPage.locator('#shift-moves [data-move="move-backward"]').isEnabled(), true);
+      await optionsPage.close();
+      if (kind === "chrome") {
+        const progress = page.locator("#missing-shortcuts");
+        assert.match(await progress.innerText(), /4 von 7/);
+        await page.evaluate(() => {
+          for (const command of __commands) command.shortcut = command.name === "duplicate-tab" ? "Alt+D" : "";
+          dispatchEvent(new Event("focus"));
+        });
+        await page.getByText("0 von 7 Tastenkürzeln eingerichtet").waitFor();
+        await shot(page, "shift-missing");
+        await progress.press("Enter");
+        await page.waitForFunction(() => __closed && __created.length === 1);
+        assert.equal(await page.evaluate(() => __created[0].url), "chrome://extensions/shortcuts");
+        await page.evaluate(() => {
+          __closed = false;
+          __created.length = 0;
+          for (const command of __commands) {
+            if (command.name.startsWith("arrow-")) command.shortcut = "Command+" + command.name.slice(6);
+            if (command.name === "history-back") command.shortcut = "Command+Shift+Left";
+            if (command.name === "history-forward") command.shortcut = "Command+Shift+Right";
+            if (command.name === "new-tab-after") command.shortcut = "Command+T";
+          }
+          dispatchEvent(new Event("focus"));
+        });
+        await progress.waitFor({ state: "hidden" });
+      }
+      await page.locator('#setup-shortcuts').press('Enter');
+      await checkDirectionJump(page);
+      await page.locator('#recent-shortcuts').evaluate(el => { el.open = false; });
+      await view(page, 'tabloop');
+      await page.locator('#setup-recent').press('Enter');
+      assert.equal(await page.locator('#recent-shortcuts').getAttribute('open'), '');
+      assert.equal(await page.evaluate(() => document.activeElement.closest('#recent-shortcuts') !== null), true);
       for (const name of ['navigation', 'tabloop', 'layout', 'shortcuts', 'settings']) {
         await view(page, name);
         await noOverflow(page);
@@ -115,6 +182,28 @@ try {
         await shot(page, `${kind}-${name}`);
       }
       assert.equal(await page.locator('#private-status').textContent(), 'Nicht erlaubt');
+      await page.locator('#appearance').selectOption('minimal');
+      await page.locator('#theme').selectOption('dark');
+      await page.waitForFunction(() => __saved.theme === 'dark' && __saved.appearance === 'minimal');
+      await page.reload();
+      await page.waitForSelector('html[data-theme="dark"][data-appearance="minimal"]');
+      await view(page, 'navigation');
+      assert.equal(await page.locator('.scene').isVisible(), false);
+      await shot(page, `${kind}-minimal-dark`);
+      await view(page, 'settings');
+      await page.locator('#theme').selectOption('light');
+      await page.waitForSelector('html[data-theme="light"]');
+      await view(page, 'navigation');
+      await shot(page, `${kind}-minimal-light`);
+      await view(page, 'settings');
+      await page.locator('#appearance').selectOption('playful');
+      await page.locator('#theme').selectOption('dark');
+      await page.waitForSelector('html[data-theme="dark"][data-appearance="playful"]');
+      await view(page, 'navigation');
+      await shot(page, `${kind}-playful-dark`);
+      await view(page, 'settings');
+      await page.locator('#theme').selectOption('system');
+      await page.waitForSelector('html[data-theme="system"]');
       if (kind === 'firefox') {
         await page.locator('#private-help').waitFor({ state: 'visible' });
         assert.match(await page.locator('#private-help').textContent(), /Erweiterungen und Themes/);
@@ -196,6 +285,13 @@ try {
       await view(options, 'settings');
       await noOverflow(options);
       await shot(options, `${kind}-options-narrow`);
+      await options.goto('about:blank');
+      await ready(options, 'options.html#direction-shortcuts');
+      await checkDirectionJump(options);
+      await options.evaluate(() => { location.hash = 'recent-shortcuts'; });
+      await options.waitForSelector('#recent-shortcuts:focus-within');
+      await options.evaluate(() => { location.hash = 'direction-shortcuts'; });
+      await checkDirectionJump(options);
       await options.close();
 
       if (kind === 'chrome') {
@@ -238,7 +334,7 @@ try {
       const ambiguous = (await pageFor(browser, kind, 'de', kind === 'firefox' ? { zen: true } : { uncertain: true })).page;
       await ready(ambiguous);
       await ambiguous.locator('#confirmation-notice').waitFor({ state:'visible' });
-      assert.equal(await ambiguous.locator('#mapping-preview button:disabled').count(), 4);
+      assert.equal(await ambiguous.locator('#mapping-preview button:disabled, #other-directions button:disabled').count(), 4);
       const loadToken = await ambiguous.evaluate(() => __loadToken);
       await view(ambiguous, 'layout');
       assert.equal(await ambiguous.locator('#profile-scope').inputValue(), 'geometry', 'confirmations default to reuse across sites');

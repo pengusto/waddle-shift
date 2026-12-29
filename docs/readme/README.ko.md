@@ -3,14 +3,14 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="../assets/banner-themes/air-traffic-mobile-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/push-my-tabs-air-traffic.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/banner-themes/air-traffic-light.png">
-  <img src="../assets/push-my-tabs-air-traffic.png" alt="Push My Tabs" width="100%">
+  <img src="../assets/push-my-tabs-air-traffic.png" alt="Waddle Shift" width="100%">
 </picture>
 
 [English](../../README.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · 한국어 · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md)
 
 > 이 번역은 기계의 도움으로 작성되었으며 아직 원어민 검수를 받지 않았습니다. 내용이 다를 경우 [영문 README](../../README.md)를 기준으로 합니다.
 
-# Push My Tabs
+# Waddle Shift
 
 **탭 배치에 맞춰 전환하고 이동하세요.**
 
@@ -21,7 +21,7 @@
 - Chrome 127 이상: [Chrome 웹 스토어](https://chromewebstore.google.com/detail/bagfcickffpfkgecknaepmfleikeojik)
 - Firefox 142 이상: [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/push-my-tabs/)
 
-[웹사이트](https://pengusto.github.io/push-my-tabs/)
+[웹사이트](https://pengusto.github.io/waddle-shift/)
 
 ## 나에게 맞는 흐름
 
@@ -52,7 +52,7 @@ Chrome은 창의 크기 차이로 레이아웃을 추정하므로 열린 사이�
 
 계정, 분석, 광고 및 원격 코드가 없습니다. 설정은 브라우저에 저장됩니다. Chrome은 로컬 레이아웃 프로필에 임시 `activeTab` 접근을 사용합니다. Firefox는 `storage`와 `browserSettings`를 사용하며 페이지 데이터를 읽지 않습니다.
 
-[개인정보 보호](../../PRIVACY.md) · [지원](https://github.com/pengusto/push-my-tabs/issues) · [릴리스](https://github.com/pengusto/push-my-tabs/releases) · [변경 기록](../../CHANGELOG.md)
+[개인정보 보호](../../PRIVACY.md) · [지원](https://github.com/pengusto/waddle-shift/issues) · [릴리스](https://github.com/pengusto/waddle-shift/releases) · [변경 기록](../../CHANGELOG.md)
 
 <details>
 <summary><strong>언어, 개발 및 릴리스 세부 정보</strong></summary>
@@ -65,7 +65,7 @@ Chrome과 Firefox 릴리스 패키지는 테스트된 동일한 소스를 사용
 
 ## 언어
 
-Chrome과 Firefox는 브라우저 UI 언어에 따라 확장 프로그램 언어를 자동으로 선택합니다. 설정에서 직접 바꿀 수도 있습니다. Push My Tabs는 영어, 독일어, 스페인어, 프랑스어, 브라질 포르투갈어, 이탈리아어, 폴란드어, 터키어, 일본어, 중국어 간체, 아랍어, 러시아어, 우크라이나어, 쿠르드어(쿠르만지), 다리어를 지원합니다. 지원하지 않는 언어는 영어로 표시됩니다.
+Chrome과 Firefox는 브라우저 UI 언어에 따라 확장 프로그램 언어를 자동으로 선택합니다. 설정에서 직접 바꿀 수도 있습니다. Waddle Shift는 영어, 독일어, 스페인어, 프랑스어, 브라질 포르투갈어, 이탈리아어, 폴란드어, 터키어, 일본어, 중국어 간체, 아랍어, 러시아어, 우크라이나어, 쿠르드어(쿠르만지), 다리어를 지원합니다. 지원하지 않는 언어는 영어로 표시됩니다.
 
 ## Chrome 로컬 테스트
 
@@ -113,7 +113,7 @@ Chrome 개발 사본은 `dist/chrome-dev`를 한 번 로드한 뒤 `./scripts/bu
 
 `main`에서 **Actions → Create release**를 실행하고 다음 태그(예: `v1.3.0`)를 입력한 뒤 스토어 제출을 켜 두세요. 워크플로는 버전과 변경 기록을 준비하고 두 패키지를 검증·빌드한 다음 GitHub Release를 만듭니다. 계정을 한 번 연결하면 같은 패키지를 Chrome과 Firefox에 제출합니다. 스토어 심사는 비동기입니다. [설정 및 재시도](../releasing.md).
 
-태그된 릴리스는 [GitHub Releases](https://github.com/pengusto/push-my-tabs/releases)에서 확인할 수 있습니다. 기여 방법은 [CONTRIBUTING.md](../../CONTRIBUTING.md), 비공개 취약점 신고 방법은 [SECURITY.md](../../SECURITY.md)를 참고하세요.
+태그된 릴리스는 [GitHub Releases](https://github.com/pengusto/waddle-shift/releases)에서 확인할 수 있습니다. 기여 방법은 [CONTRIBUTING.md](../../CONTRIBUTING.md), 비공개 취약점 신고 방법은 [SECURITY.md](../../SECURITY.md)를 참고하세요.
 
 이 확장 프로그램은 호스트 권한, 콘텐츠 스크립트, 계정, 분석, 광고 또는 원격 코드를 사용하지 않습니다. Chrome의 `activeTab` 권한은 단축키나 팝업 작업 후 현재 탭만 잠시 노출해 출처나 정확한 경로에 로컬 위치 프로필을 적용합니다. Firefox는 이 권한을 요청하거나 페이지 데이터를 읽지 않습니다.
 
@@ -125,4 +125,4 @@ Chrome 개발 사본은 `dist/chrome-dev`를 한 번 로드한 뒤 `./scripts/bu
 
 ## 개발 지원
 
-Push My Tabs이 유용하다면 [제 오픈 소스 활동을 후원](https://github.com/sponsors/pengusto)하실 수 있습니다.
+Waddle Shift이 유용하다면 [제 오픈 소스 활동을 후원](https://github.com/sponsors/pengusto)하실 수 있습니다.

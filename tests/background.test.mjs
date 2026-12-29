@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 
 let listener;
 let runtimeListener;
+let commandRegistrations = 0;
+let messageRegistrations = 0;
 let settings = { layoutMode: "horizontal", presetId: "adaptive", wrapSwitching: true };
 let tabs = [];
 let updates = [];
@@ -29,8 +31,8 @@ globalThis.chrome = {
     },
     setBadgeText: async (details) => badgeTexts.push(details)
   },
-  commands: { onCommand: { addListener: (value) => { listener = value; } } },
-  runtime: { onMessage: { addListener: (value) => { runtimeListener = value; } } },
+  commands: { onCommand: { addListener: (value) => { commandRegistrations++; listener = value; } } },
+  runtime: { onMessage: { addListener: (value) => { messageRegistrations++; runtimeListener = value; } } },
   storage: { local: { get: async (defaults) => ({ ...defaults, ...settings }) } },
   windows: {
     getAll: async () => [{ id: 41, tabs: [{ id: 9, active: true }] }, { id: 42, tabs }, { id: 43, tabs: [{ id: 13, active: true }] }],
@@ -57,7 +59,9 @@ globalThis.chrome = {
   }
 };
 
-await import("../src/background.js");
+await import(process.env.WADDLE_BACKGROUND || "../src/background.js");
+assert.equal(commandRegistrations, 1, "register command listener once");
+assert.equal(messageRegistrations, 1, "register message listener once");
 
 function setActive(index, length = 3) {
   tabs = Array.from({ length }, (_, tabIndex) => ({
@@ -146,6 +150,21 @@ function uiMessage(message, sender = {}) {
 }
 assert.deepEqual(await uiMessage({ type: "run-command", command: "switch-first" }, { tab: tabs[1] }), { ok: true });
 assert.deepEqual(updates, [[10, { active: true }]], "popup commands use the sender tab context");
+
+setActive(1);
+for (const command of ["move-backward", "move-forward"]) {
+  assert.deepEqual(await uiMessage({ type: "run-command", command, targetTabId: 11 }), { ok: true });
+}
+assert.deepEqual(moves, [[11, { index: 0 }], [11, { index: 2 }]], "Shift moves the target without triggering preset tab switching");
+tabs[0].pinned = true;
+const previousWarn = console.warn;
+try {
+  console.warn = () => {};
+  assert.equal((await uiMessage({ type: "run-command", command: "move-backward", targetTabId: 11 })).ok, false);
+  assert.equal(moves.length, 2, "pinned boundaries are checked again by the background");
+} finally {
+  console.warn = previousWarn;
+}
 
 setActive(1);
 settings.closeDirection = "browser";

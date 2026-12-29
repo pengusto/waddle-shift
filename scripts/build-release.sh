@@ -25,40 +25,19 @@ node scripts/validate-release.mjs
 
 version=$(node -p "require('./$manifest').version")
 repo_root=$PWD
-archive_rel="dist/push-my-tabs-${browser}-${version}.zip"
+archive_rel="dist/waddle-shift-${browser}-${version}.zip"
 archive="$repo_root/$archive_rel"
-files=(
-  api.js background.js i18n.js layout.js options.js popup.js ui.js app.js shortcuts.js icons.js
-  options.html popup.html app.html styles.css
-  assets/icons/icon-16.png assets/icons/icon-32.png assets/icons/icon-48.png assets/icons/icon-128.png
-  assets/icons/browser-language.svg assets/icons/language.svg assets/icons/kurdistan-language.png
-)
-source_root=src
-for locale_file in "$source_root"/_locales/*/messages.json; do
-  files+=("${locale_file#"$source_root"/}")
-done
-
 mkdir -p "$repo_root/dist"
 rm -f "$archive"
 
-stage=$(mktemp -d)
-expected=$(mktemp)
-actual=$(mktemp)
-trap 'rm -rf "$stage"; rm -f "$expected" "$actual"' EXIT
-cp "$manifest" "$stage/manifest.json"
-touch -t 200001010000 "$stage/manifest.json"
-for file in "${files[@]}"; do
-  mkdir -p "$stage/$(dirname "$file")"
-  cp "$source_root/$file" "$stage/$file"
-  touch -t 200001010000 "$stage/$file"
-done
+bun run build -- --browser "$browser" --mv3
+stage="$repo_root/.output/${browser}-mv3"
+node scripts/validate-wxt.mjs "$browser" "$stage"
+WADDLE_BACKGROUND="../.output/${browser}-mv3/background.js" node tests/background.test.mjs
 if [[ "$browser" == firefox ]]; then
-  npx --yes web-ext@10.5.0 lint --source-dir "$stage" --warnings-as-errors
+  bunx web-ext@10.5.0 lint --source-dir "$stage" --warnings-as-errors
 fi
-(cd "$stage" && zip -X -q "$archive" manifest.json "${files[@]}")
-
-printf '%s\n' manifest.json "${files[@]}" | LC_ALL=C sort > "$expected"
-unzip -Z1 "$archive" | LC_ALL=C sort > "$actual"
-diff -u "$expected" "$actual"
+find "$stage" -type f -exec touch -t 200001010000 {} +
+(cd "$stage" && find . -type f -print | LC_ALL=C sort | zip -X -q "$archive" -@)
 
 echo "built $archive_rel"

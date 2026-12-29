@@ -7,6 +7,7 @@ import { icon } from "./icons.js";
 
 const views = { navigation: "navigationHeading", tabloop: "recentTabsHeading", layout: "layoutHeading", shortcuts: "shortcutsViewHeading", settings: "settingsHeading" };
 const recentLabels = { "recent-tab-switch": "recentNormal", "recent-tab-switch-reverse": "recentReverse", "recent-tab-quick-switch": "recentQuick" };
+const coreShortcuts = [...COMMANDS, ...HISTORY_COMMANDS, "new-tab-after"];
 const languages = { browser: "", en: "English", de: "Deutsch", es: "Español", fr: "Français", pt_BR: "Português, Brasil", it: "Italiano", pl: "Polski", tr: "Türkçe", ja: "日本語", zh_CN: "简体中文", ar: "العربية", ru: "Русский", uk: "Українська", ku: "Kurdî, Kurmancî", fa: "فارسی، دری" };
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
@@ -20,9 +21,9 @@ export async function mountApp({ popup }) {
     document.body.prepend(...[...shell.body.children].map((node) => document.importNode(node, true)));
     await startApp(popup);
   } catch (error) {
-    console.warn("Could not load Push My Tabs:", error);
+    console.warn("Could not load Waddle Shift:", error);
     const status = $("#save-status") ?? document.body.appendChild(document.createElement("p"));
-    status.textContent = message("actionFailed") || "Could not load Push My Tabs.";
+    status.textContent = message("actionFailed") || "Could not load Waddle Shift.";
     const feedback = $(".feedback");
     if (feedback) feedback.hidden = false;
     const retry = $("#retry-save") ?? document.body.appendChild(document.createElement("button"));
@@ -34,22 +35,20 @@ export async function mountApp({ popup }) {
 
 async function startApp(popup) {
   const settings = await loadSettings();
+  function applyAppearance() {
+    for (const key of ["appearance", "theme"]) {
+      const select = document.getElementById(key);
+      select.value = settings[key];
+      if (select.selectedIndex < 0) select.selectedIndex = 0;
+      document.documentElement.dataset[key] = select.value;
+    }
+  }
+  applyAppearance();
   await initializeI18n(settings.locale);
   localizeDocument();
   document.title = message(popup ? "extensionName" : "optionsTitle");
   for (const slot of all("[data-icon]")) slot.append(icon(slot.dataset.icon));
-  const feedback = $(".feedback");
-  const task = createTaskRunner($("#save-status"), $("#retry-save"));
-  let feedbackTimer;
-  function run(work, options) {
-    clearTimeout(feedbackTimer);
-    feedback.hidden = false;
-    return task(work, options).then((success) => {
-      if (!success) feedback.scrollIntoView({ block: "nearest" });
-      if (success) feedbackTimer = setTimeout(() => { feedback.hidden = true; }, 2400);
-      return success;
-    });
-  }
+  const run = createTaskRunner($("#save-status"), $("#retry-save"), $(".feedback"));
 
   const os = await platformOS();
   const suggestions = recommendedShortcuts(os);
@@ -73,14 +72,21 @@ async function startApp(popup) {
   let chosenLayout = detection.confidence === "uncertain" ? recommendedAmbiguousLayout(browserWindow, activeTab) : detection.layout;
   chosenLayout ??= settings.layoutMode === "auto" ? "horizontal" : settings.layoutMode;
   let totalTabs = tabs.length;
-  try { totalTabs = (await api.windows.getAll({ populate: true })).reduce((sum, win) => sum + (win.tabs?.length ?? 0), 0); } catch { /* Current-window count remains usable. */ }
+  let windowNumber = 1;
+  try {
+    const windows = await api.windows.getAll({ populate: true });
+    totalTabs = windows.reduce((sum, win) => sum + (win.tabs?.length ?? 0), 0);
+    windowNumber = windows.findIndex(win => win.id === browserWindow.id) + 1 || 1;
+  } catch { /* Current-window count remains usable. */ }
   if (activeTab?.id) await api.action.setBadgeText({ tabId: activeTab.id, text: "" }).catch(() => {});
 
   let currentView;
-  function requestedView() {
+  function navigateFromHash(focus) {
     const hash = location.hash.slice(1);
-    if (["recent-shortcuts", "direction-shortcuts"].includes(hash)) return "shortcuts";
-    return Object.hasOwn(views, hash) ? hash : popup ? "navigation" : "settings";
+    if (["recent-shortcuts", "direction-shortcuts"].includes(hash)) {
+      return navigate("shortcuts", { group: hash });
+    }
+    navigate(Object.hasOwn(views, hash) ? hash : popup ? "navigation" : "settings", { focus });
   }
   function navigate(view, { focus = true, group } = {}) {
     if (!Object.hasOwn(views, view)) return;
@@ -91,22 +97,23 @@ async function startApp(popup) {
       else button.removeAttribute("aria-current");
     }
     $("#view-heading").textContent = message(views[view]);
-    history.replaceState(null, "", `#${view}`);
+    $("#view-heading").classList.toggle("sr-only", view === "navigation");
+    history.replaceState(null, "", `#${group ?? view}`);
     $(".workspace").scrollTop = 0;
-    if (focus) $("#view-heading").focus({ preventScroll: true });
-    if (group && document.getElementById(group)) {
-      const section = document.getElementById(group);
-      section.open = true;
-      section.scrollIntoView({ block: "nearest" });
-      section.querySelector("input, button")?.focus({ preventScroll: true });
-    }
+    const section = group && document.getElementById(group);
+    if (section) {
+      if (section.matches("details")) section.open = true;
+      section.scrollIntoView({ block: "start" });
+      const target = section.querySelector("input, button") ?? section.querySelector("summary") ?? section;
+      target.focus({ preventScroll: true });
+    } else if (focus) $("#view-heading").focus({ preventScroll: true });
   }
   for (const button of all("[data-view]")) {
     button.setAttribute("aria-label", message(button.dataset.label));
     button.addEventListener("click", () => navigate(button.dataset.view));
   }
   for (const button of all("[data-go]")) button.addEventListener("click", () => navigate(button.dataset.go, { group: button.dataset.group }));
-  window.addEventListener("hashchange", () => navigate(requestedView()));
+  window.addEventListener("hashchange", () => navigateFromHash(true));
 
   function keycap(raw) {
     const key = document.createElement("kbd");
@@ -133,8 +140,12 @@ async function startApp(popup) {
     row.append(name, keycap(command.shortcut));
     const isDirection = COMMANDS.includes(command.name);
     row.disabled = !activeTab || (isDirection && (needsConfirmation() || selectedAction(settings, effectiveLayout(), command.name) === "none")) || (RECENT_TAB_COMMANDS.includes(command.name) && totalTabs < 2);
-    row.addEventListener("click", () => run(async () => {
-      const result = await api.runtime.sendMessage({ type: "run-command", command: command.name, targetTabId: activeTab?.id });
+    row.addEventListener("click", () => dispatch(command.name));
+    return row;
+  }
+  function dispatch(command) {
+    return run(async () => {
+      const result = await api.runtime.sendMessage({ type: "run-command", command, targetTabId: activeTab?.id });
       if (result?.needsConfirmation) {
         const latest = await currentContext(activeTab);
         browserWindow = latest.window;
@@ -146,19 +157,83 @@ async function startApp(popup) {
       }
       if (!result?.ok) throw new Error(result?.error || "Command not completed");
       if (popup) window.close();
-    }, { success: null, failure: "actionFailed" }));
-    return row;
+      else if (command === "move-backward" || command === "move-forward") {
+        const latest = await currentContext(activeTab);
+        browserWindow = latest.window;
+        activeTab = latest.activeTab;
+        tabs = latest.tabs;
+        renderActions();
+      }
+    }, { success: null, failure: "actionFailed" });
+  }
+  function renderMoves() {
+    const index = activeTab ? tabs.findIndex(tab => tab.id === activeTab.id) : -1;
+    const groups = new Set(tabs.map(tab => tab.groupId).filter(id => id >= 0));
+    $("#tab-position").textContent = index < 0 ? message("navigationHeading") : message("shiftPosition", [index + 1, tabs.length]);
+    $("#window-position").textContent = message("shiftWindow") + " " + windowNumber +
+      (groups.size ? " · " + message("shiftGroups") + " " + groups.size : "");
+    const vertical = effectiveLayout() === "vertical";
+    const backward = vertical ? ["up", "directionUp", "shiftUp"] : ["left", "directionLeft", "shiftLeft"];
+    const forward = vertical ? ["down", "directionDown", "shiftDown"] : ["right", "directionRight", "shiftRight"];
+    const canMove = offset => index >= 0 && !!tabs[index + offset] && tabs[index + offset].pinned === activeTab.pinned;
+    function moveButton(command, [symbol, label, description], enabled, primary = false) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.disabled = !enabled;
+      button.dataset.move = command;
+      button.title = message(description);
+      const text = document.createElement("span");
+      text.textContent = message(primary ? description : label);
+      if (primary) {
+        button.className = "primary";
+        button.append(text, icon(symbol));
+      } else {
+        button.setAttribute("aria-label", button.title);
+        button.append(icon(symbol), text);
+      }
+      button.addEventListener("click", () => dispatch(command));
+      return button;
+    }
+    $("#shift-moves").replaceChildren(
+      moveButton("move-backward", backward, canMove(-1)),
+      moveButton("move-forward", forward, canMove(1)),
+      moveButton("move-to-new-window", ["window", "shiftWindow", "commandMoveToWindowDescription"], index >= 0 && tabs.length > 1)
+    );
+    const reverse = !canMove(1) && canMove(-1);
+    $("#primary-move").replaceChildren(moveButton(reverse ? "move-backward" : "move-forward",
+      reverse ? backward : forward, canMove(1) || canMove(-1), true));
   }
   function renderActions() {
     const byName = new Map(commands.map((command) => [command.name, command]));
-    $("#mapping-preview").replaceChildren(...COMMANDS.map((name) => byName.get(name)).filter(Boolean).map(actionRow));
+    renderMoves();
+    const directions = COMMANDS.map(name => byName.get(name)).filter(Boolean);
+    const switches = directions.filter(command => selectedAction(settings, effectiveLayout(), command.name).startsWith("switch"));
+    const previewRows = switches.length === 2 ? switches : directions.slice(0, 2);
+    $("#mapping-preview").replaceChildren(...previewRows.map(actionRow));
+    $("#other-directions").replaceChildren(...directions.filter(command => !previewRows.includes(command)).map(actionRow));
     $("#recent-actions").replaceChildren(...RECENT_TAB_COMMANDS.map((name) => byName.get(name)).filter(Boolean).map(actionRow));
     $("#quick-actions").replaceChildren(...[...TAB_CREATION_COMMANDS, ...HISTORY_COMMANDS, ...TAB_ACTION_COMMANDS].map((name) => byName.get(name)).filter(Boolean).map(actionRow));
-    const count = COMMANDS.filter((name) => byName.get(name)?.shortcut).length;
+    const assigned = name => byName.get(name)?.shortcut?.trim();
+    const count = COMMANDS.filter(assigned).length;
+    const missing = coreShortcuts.filter(name => !assigned(name));
+    const setup = $("#missing-shortcuts");
+    setup.hidden = canEditHere || !missing.length;
+    $("#setup-shortcuts").hidden = !setup.hidden;
+    if (!setup.hidden) {
+      const summary = message("coreShortcutProgress", [coreShortcuts.length - missing.length, coreShortcuts.length]);
+      setup.querySelector("span").textContent = summary;
+      setup.title = missing.map(name => commandLabel(byName.get(name) || { name, description: name })).join(" · ");
+      setup.setAttribute("aria-label", summary + " · " + message("changeShortcuts") + " · " + setup.title);
+    }
     $("#direction-shortcut-status").textContent = `${message("currentMapping")}: ${count}/${COMMANDS.length}`;
     $("#single-tab-help").hidden = totalTabs >= 2;
     const preview = needsConfirmation() ? recommendedAmbiguousLayout(browserWindow, activeTab) : detection.layout;
     const status = layoutStatusText(settings, detection, preview);
+    $("#layout-indicator").textContent = needsConfirmation() ? message("layoutHeading") :
+      message(effectiveLayout() === "vertical" ? "layoutVertical" : "layoutHorizontal");
+    const layoutButton = $('[data-view="layout"]');
+    layoutButton.title = status;
+    layoutButton.setAttribute("aria-label", message("layoutHeading") + " · " + status);
     for (const id of ["#detected", "#layout-source"]) {
       $(id).replaceChildren(icon(effectiveLayout() === "vertical" ? "vertical" : "navigation"), document.createTextNode(status));
     }
@@ -382,10 +457,12 @@ async function startApp(popup) {
   }
   $("#shortcut-settings").hidden = canEditHere;
   $("#shortcut-help").textContent = message(canEditHere ? "shortcutHelpFirefox" : "shortcutHelpChrome");
-  $("#shortcut-settings").addEventListener("click", () => run(async () => {
+  const openShortcutSettings = () => run(async () => {
     await api.tabs.create({ url: "chrome://extensions/shortcuts" });
     if (popup) window.close();
-  }, { success: null, failure: "actionFailed" }));
+  }, { success: null, failure: "actionFailed" });
+  $("#shortcut-settings").addEventListener("click", openShortcutSettings);
+  $("#missing-shortcuts").addEventListener("click", openShortcutSettings);
   $("#platform-caption").textContent = platformName(os) || message("platformUnknown");
   $("#key-legend").textContent = os === "mac" ? "⌘ Command · ⌥ Option · ⇧ Shift · ⌃ Control" : "Ctrl · Alt · Shift · ← ↑ ↓ →";
   window.addEventListener("focus", async () => {
@@ -408,6 +485,10 @@ async function startApp(popup) {
       run(async () => {
         await api.storage.local.set({ [key]: value });
         settings[key] = value;
+        if (key === "appearance" || key === "theme") {
+          applyAppearance();
+          return;
+        }
         renderCustom();
         if (refresh) location.reload();
         else { renderActions(); renderShortcuts(); }
@@ -415,6 +496,8 @@ async function startApp(popup) {
     });
   }
   saveSetting($("#preset"), "presetId");
+  saveSetting($("#appearance"), "appearance");
+  saveSetting($("#theme"), "theme");
   for (const layout of ["horizontal", "vertical"]) {
     const mapping = $(`[data-mapping="${layout}"]`);
     for (const command of COMMANDS) {
@@ -462,11 +545,10 @@ async function startApp(popup) {
       if (popup) window.close();
     }, { success: null, failure: "actionFailed" }));
   }
-  $("#app-version").textContent = `Push My Tabs ${manifest.version}`;
+  $("#app-version").textContent = `Waddle Shift ${manifest.version}`;
   if (manifest.homepage_url) $("#project-link").href = manifest.homepage_url;
   else $("#project-link").hidden = true;
 
   renderActions(); renderLayout(); renderShortcuts();
-  const initialGroup = location.hash === "#recent-shortcuts" ? "recent-shortcuts" : null;
-  navigate(requestedView(), { focus: false, group: initialGroup });
+  navigateFromHash(false);
 }

@@ -46,7 +46,7 @@ background.save(DIGITAL / "horizontal-on-white.jpg", quality=95)
 # Pixel inspection: magnifications use nearest-neighbour, not new raster masters.
 board = Image.new("RGB", (1000, 420), "#F5F4FF")
 draw = ImageDraw.Draw(board)
-draw.text((24, 18), "Push My Tabs / Wingman / #8167FF", fill="#0B0B10")
+draw.text((24, 18), "Waddle Shift / Wingman / #8167FF", fill="#0B0B10")
 for index, color in enumerate(["#FFFFFF", "#0B0B10"]):
     left = 20 + index * 490
     draw.rectangle((left, 55, left + 470, 405), fill=color)

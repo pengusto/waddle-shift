@@ -1,0 +1,60 @@
+/* Shared popup components. Color adapters keep app palettes and stored themes independent. */
+:root {
+  --waddle-width: 380px;
+  --waddle-font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  --waddle-radius: 12px;
+}
+.panel, .drop { --waddle-highlight: var(--signal); --waddle-surface: var(--bg); }
+.box { --waddle-highlight: var(--accent); --waddle-surface: var(--bg); }
+.app-shell:has(.shift-head) { --waddle-highlight: var(--accent); --waddle-surface: var(--canvas); }
+
+:is(.panel, .box, .popup-shell.drop, .popup .app-shell) {
+  font: var(--waddle-font);
+  -webkit-font-smoothing: antialiased;
+}
+:is(.panel .title, .box .brand, .popup-shell.drop header span, .app-shell .shift-head) {
+  font-size: 17px;
+  font-weight: 720;
+  letter-spacing: -.45px;
+  gap: 9px;
+}
+:is(.panel .cta, .box .primary, .popup-shell.drop .drop-primary, .app-shell .primary) {
+  border-radius: var(--waddle-radius);
+  font-weight: 670;
+  letter-spacing: -.15px;
+  min-height: 44px;
+}
+:is(.panel .cta, .box .primary, .popup-shell.drop .drop-primary, .app-shell .primary):disabled {
+  opacity: .55;
+  cursor: default;
+}
+:is(.panel .look .strip, .box .tabs, .drop .drop-appearance fieldset > div, .app-shell .segments) {
+  display: flex;
+  border-radius: var(--waddle-radius);
+  gap: 4px;
+  padding: 4px;
+  background: var(--tint, var(--soft, var(--surface)));
+}
+:is(.panel .look, .box .tabs, .drop .drop-appearance) button,
+.app-shell .segments label span {
+  border-radius: 9px;
+  min-width: 0;
+  min-height: 34px;
+  font-weight: 600;
+}
+:is(.panel .look, .box .tabs, .drop .drop-appearance) button[aria-pressed=true],
+.app-shell .segments label input:checked + span {
+  background: var(--waddle-surface);
+  color: var(--waddle-highlight);
+  box-shadow: 0 2px 6px #0516261a;
+}
+:is(.panel, .box, .popup-shell.drop, .app-shell) :is(button, input, select, a):focus-visible {
+  outline: 2px solid var(--waddle-highlight, currentColor);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.panel, .box, .popup-shell.drop, .app-shell) :is(button, .scene, .drop-scene) {
+    transition: none;
+    animation: none;
+  }
+}

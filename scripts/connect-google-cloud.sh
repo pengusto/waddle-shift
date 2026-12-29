@@ -5,12 +5,12 @@ set -euo pipefail
 project_id=${1:?Usage: connect-google-cloud.sh PROJECT_ID EXPECTED_GOOGLE_ACCOUNT}
 expected_account=${2:?Pass the explicitly approved Google account email}
 [[ "$project_id" =~ ^[a-z][a-z0-9-]{4,28}[a-z0-9]$ ]] || { echo 'Invalid Google Cloud project ID.' >&2; exit 1; }
-repo=pengusto/push-my-tabs
+repo=pengusto/waddle-shift
 repo_id=1309289503
 owner_id=106893073
 # Verified with GitHub's actions/oidc/customization/sub endpoint; this repository
 # uses immutable subjects. Do not fall back to a name-only subject.
-subject_prefix="repo:pengusto@$owner_id/push-my-tabs@$repo_id"
+subject_prefix="repo:pengusto@$owner_id/waddle-shift@$repo_id"
 pool_id=github-releases
 provider_id=github
 service_account="cws-publisher@$project_id.iam.gserviceaccount.com"
@@ -26,10 +26,10 @@ project_number=$(gcloud projects describe "$project_id" --format='value(projectN
 
 gcloud services enable chromewebstore.googleapis.com iam.googleapis.com iamcredentials.googleapis.com sts.googleapis.com --project="$project_id"
 if ! gcloud iam service-accounts describe "$service_account" --project="$project_id" >/dev/null 2>&1; then
-  gcloud iam service-accounts create cws-publisher --display-name='Push My Tabs Chrome publisher' --project="$project_id"
+  gcloud iam service-accounts create cws-publisher --display-name='Waddle Shift Chrome publisher' --project="$project_id"
 fi
 if ! gcloud iam workload-identity-pools describe "$pool_id" --location=global --project="$project_id" >/dev/null 2>&1; then
-  gcloud iam workload-identity-pools create "$pool_id" --location=global --display-name='Push My Tabs releases' --project="$project_id"
+  gcloud iam workload-identity-pools create "$pool_id" --location=global --display-name='Waddle Shift releases' --project="$project_id"
 fi
 
 condition="assertion.repository_id == '$repo_id' && assertion.repository_owner_id == '$owner_id' && assertion.sub == '$subject_prefix:environment:chrome-web-store' && (assertion.workflow_ref == '$repo/.github/workflows/release.yml@refs/heads/main' || assertion.workflow_ref.startsWith('$repo/.github/workflows/release.yml@refs/tags/v')) && (assertion.event_name == 'push' || assertion.event_name == 'workflow_dispatch')"

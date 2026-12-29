@@ -1,0 +1,171 @@
+{
+  "manifest": "1.3.0",
+  "browser": "151.0.7922.34",
+  "platform": {
+    "arch": "arm64",
+    "nacl_arch": "arm",
+    "os": "mac"
+  },
+  "sourceHashes": {
+    "app.js": "ba11ca376ebf6cf8dd1090cc4db06b205f6a904d9554ebec40e449c3136ec663",
+    "app.html": "d63b1f07bf41f5e45dd57c1cf558fbd3a8dead003753660966bd47998b12a66b",
+    "styles.css": "99b1dfc336f0554e12f97151ffbd8bafb40d6b7c9f2d78cc924f2f1d60e88a63",
+    "background.js": "04a3d950ecdb8e6249b22c7cc3afba4b77b15e2a1db40174eb8ef41454be1324",
+    "shortcuts.js": "0d5089b981e31a22648a1ffed5a1afb06e0fe25b3221803977674ceecdb4ebad"
+  },
+  "commands": [
+    {
+      "description": "",
+      "name": "_execute_action",
+      "shortcut": ""
+    },
+    {
+      "description": "Aktion für Pfeil unten ausführen",
+      "name": "arrow-down",
+      "shortcut": "⌘↓"
+    },
+    {
+      "description": "Aktion für Pfeil links ausführen",
+      "name": "arrow-left",
+      "shortcut": "⌘←"
+    },
+    {
+      "description": "Aktion für Pfeil rechts ausführen",
+      "name": "arrow-right",
+      "shortcut": "⌘→"
+    },
+    {
+      "description": "Aktion für Pfeil oben ausführen",
+      "name": "arrow-up",
+      "shortcut": "⌘↑"
+    },
+    {
+      "description": "Aktuellen Tab duplizieren",
+      "name": "duplicate-tab",
+      "shortcut": ""
+    },
+    {
+      "description": "Browser zurück",
+      "name": "history-back",
+      "shortcut": ""
+    },
+    {
+      "description": "Browser vor",
+      "name": "history-forward",
+      "shortcut": ""
+    },
+    {
+      "description": "Aktuellen Tab an den Anfang verschieben",
+      "name": "move-first",
+      "shortcut": ""
+    },
+    {
+      "description": "Aktuellen Tab ans Ende verschieben",
+      "name": "move-last",
+      "shortcut": ""
+    },
+    {
+      "description": "Aktuellen Tab in ein neues Fenster verschieben",
+      "name": "move-to-new-window",
+      "shortcut": ""
+    },
+    {
+      "description": "Aktuellen Tab ins nächste Fenster verschieben",
+      "name": "move-to-next-window",
+      "shortcut": ""
+    },
+    {
+      "description": "Neuen Tab nach dem aktuellen öffnen",
+      "name": "new-tab-after",
+      "shortcut": ""
+    },
+    {
+      "description": "Neuen Tab vor dem aktuellen öffnen",
+      "name": "new-tab-before",
+      "shortcut": ""
+    },
+    {
+      "description": "Neuen Tab ganz am Ende öffnen",
+      "name": "new-tab-end",
+      "shortcut": ""
+    },
+    {
+      "description": "Schnell durch zuletzt verwendete Tabs wechseln",
+      "name": "recent-tab-quick-switch",
+      "shortcut": ""
+    },
+    {
+      "description": "Durch zuletzt verwendete Tabs wechseln",
+      "name": "recent-tab-switch",
+      "shortcut": ""
+    },
+    {
+      "description": "Rückwärts durch zuletzt verwendete Tabs wechseln",
+      "name": "recent-tab-switch-reverse",
+      "shortcut": ""
+    },
+    {
+      "description": "Zum ersten Tab wechseln",
+      "name": "switch-first",
+      "shortcut": ""
+    },
+    {
+      "description": "Zum letzten Tab wechseln",
+      "name": "switch-last",
+      "shortcut": ""
+    },
+    {
+      "description": "Zum nächsten Fenster wechseln",
+      "name": "switch-next-window",
+      "shortcut": ""
+    },
+    {
+      "description": "Zum vorherigen Fenster wechseln",
+      "name": "switch-previous-window",
+      "shortcut": ""
+    },
+    {
+      "description": "Aktuellen Tab stummschalten oder Ton aktivieren",
+      "name": "toggle-mute",
+      "shortcut": ""
+    },
+    {
+      "description": "Aktuellen Tab anheften oder lösen",
+      "name": "toggle-pin",
+      "shortcut": ""
+    }
+  ],
+  "views": [
+    {
+      "view": "navigation",
+      "heading": "Navigation",
+      "recordingTrimStart": 0.224,
+      "screenshot": "navigation.png"
+    },
+    {
+      "view": "tabloop",
+      "heading": "TabLoop",
+      "recordingTrimStart": 0.162,
+      "screenshot": "tabloop.png"
+    },
+    {
+      "view": "layout",
+      "heading": "Anordnung",
+      "recordingTrimStart": 0.238,
+      "screenshot": "layout.png"
+    },
+    {
+      "view": "shortcuts",
+      "heading": "Tastenbelegung",
+      "recordingTrimStart": 0.208,
+      "screenshot": "shortcuts.png"
+    },
+    {
+      "view": "settings",
+      "heading": "Einstellungen",
+      "recordingTrimStart": 0.182,
+      "screenshot": "settings.png"
+    }
+  ],
+  "scope": "Unmodified packaged Chrome extension UI in an isolated test profile; UI walkthrough, not native browser-tab action footage."
+}

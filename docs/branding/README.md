@@ -1,4 +1,4 @@
-# Push My Tabs branding
+# Waddle Shift branding
 
 The extension uses the Waddle penguin with purple sunglasses. The website retains
 [Wingman](wingman/README.md) with its separately drawn 16 px cut.

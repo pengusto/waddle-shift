@@ -1,5 +1,7 @@
 # Release and store updates
 
+After the repository rename, verify the Google Cloud provider against the exact subject and workflow in `scripts/connect-google-cloud.sh` before the next Chrome submission. An existing provider with the old repository name needs separate review. Keep the existing Firefox add-on ID and store slug. Older releases retain their original archive names.
+
 ## 1.3.2 preparation — 2026-10-25
 
 The user authorized withdrawing Chrome's pending 1.3.1 review to submit the
@@ -8,21 +10,21 @@ Chrome confirmed the withdrawal. The German localized video was saved and
 verified after reloading the listing; the English global video remains set.
 The exact unlisted German URL remains in the local handoff notes.
 
-[Release build 40222679560](https://github.com/pengusto/push-my-tabs/actions/runs/40222679560)
+[Release build 40222679560](https://github.com/pengusto/waddle-shift/actions/runs/40222679560)
 passed both package builds, tests and Firefox lint. Both downloaded release ZIPs
 have manifest version 1.3.2, match SHA256SUMS, and contain all four transparent
 extension icons byte-for-byte from source, including the separate 16-pixel drawing.
 Old icon variants and immutable 1.3.1 release packages are retained.
 
 Store submission uses the same immutable v1.3.2 release assets through
-[run 40223070851](https://github.com/pengusto/push-my-tabs/actions/runs/40223070851).
+[run 40223070851](https://github.com/pengusto/waddle-shift/actions/runs/40223070851).
 All jobs succeeded: Chrome returned `1.3.2: PENDING_REVIEW (submitted)` and
 Firefox returned `1.3.2: SUBMITTED (submitted)`. This confirms submission;
 public availability remains subject to store review and delivery.
 
 ## 1.3.1 submission — 2026-10-25
 
-The [verified release run](https://github.com/pengusto/push-my-tabs/actions/runs/40143132958)
+The [verified release run](https://github.com/pengusto/waddle-shift/actions/runs/40143132958)
 submitted the existing v1.3.1 packages to both stores. All three jobs succeeded:
 Chrome returned `1.3.1: PENDING_REVIEW (submitted)`; Firefox returned
 `1.3.1: SUBMITTED (submitted)`. Firefox's public API still exposed 1.3.0 at the
@@ -68,7 +70,7 @@ With the publisher's approval:
 1. Select a Google Cloud project, enable the Chrome Web Store and IAM Service Account Credentials APIs, and create a service account dedicated to this publisher.
 2. Add that service account's email in **Chrome Web Store Developer Dashboard → Account → Service account**. Confirm it is the publisher owning `bagfcickffpfkgecknaepmfleikeojik`.
 3. Create a Workload Identity Pool and OIDC provider for `https://token.actions.githubusercontent.com`. Map `google.subject=assertion.sub` and `attribute.repository_id=assertion.repository_id`.
-4. Restrict the provider's attribute condition to this repository's numeric ID, this release workflow, the `chrome-web-store` environment and release sources (`main` or `v*` tags). Check the numeric repository/owner IDs and `gh api repos/pengusto/push-my-tabs/actions/oidc/customization/sub` rather than assuming a subject format. This repository uses GitHub's [immutable subject](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims): `repo:pengusto@106893073/push-my-tabs@1309289503:environment:chrome-web-store`. Grant `roles/iam.workloadIdentityUser` on the dedicated service account only to that repository principal. Follow the official auth guide for the precise provider and IAM commands.
+4. Restrict the provider's attribute condition to this repository's numeric ID, this release workflow, the `chrome-web-store` environment and release sources (`main` or `v*` tags). Check the numeric repository/owner IDs and `gh api repos/pengusto/waddle-shift/actions/oidc/customization/sub` rather than assuming a subject format. This repository uses GitHub's [immutable subject](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims): `repo:pengusto@106893073/waddle-shift@1309289503:environment:chrome-web-store`. Grant `roles/iam.workloadIdentityUser` on the dedicated service account only to that repository principal. Follow the official auth guide for the precise provider and IAM commands.
 5. In the GitHub **chrome-web-store** environment, set the three variables below. Restrict the environment's deployment sources to `main` and `v*` tags. Optional required reviewers add a per-release click; omit that gate when unattended publishing is intended.
 
 | Variable | Value |
@@ -90,7 +92,7 @@ Confirm the existing listing is `push-my-tabs`, with manifest ID `push-my-tabs@p
 
 Use the publisher's account; these credentials can act on that account's add-ons. Store and rotate them through the approved secret manager, never in a tracked file, issue, shell history or chat. Use `gh secret set ... --env firefox-addons` with stdin for provisioning. Restrict environment deployment sources to `main` and `v*` tags.
 
-The pipeline checks existing listed versions with fresh per-request JWTs, then uses [Mozilla's pinned web-ext 10.5.0 client](https://extensionworkshop.com/documentation/develop/web-ext-command-reference/#web-ext-sign) with `--channel listed`. Both credentials are inherited as environment variables rather than passed as process arguments. Known approved/pending submissions are not re-uploaded; disabled/rejected/incomplete versions stop with an explicit error. Release notes and MIT license metadata are supplied from the checked release. The package contains readable source, so there is no transpilation bundle to reconstruct.
+The pipeline checks existing listed versions with fresh per-request JWTs, then uses [Mozilla's pinned web-ext 10.5.0 client](https://extensionworkshop.com/documentation/develop/web-ext-command-reference/#web-ext-sign) with `--channel listed`. Both credentials are inherited as environment variables rather than passed as process arguments. Known approved/pending submissions are not re-uploaded; disabled/rejected/incomplete versions stop with an explicit error. Release notes and MIT license metadata are supplied from the checked release. WXT bundles the background script; the source and build instructions are in this repository.
 
 ## Listing artwork and video
 
@@ -100,7 +102,7 @@ Use the [store listing copy](store-listing.md) and [media plan](store-media.md) 
 
 ## Verified store connections
 
-The GitHub environments `chrome-web-store` and `firefox-addons` have custom deployment rules for the `main` branch and `v*` tags only, without per-release reviewers. Both store jobs passed in the live [connection test](https://github.com/pengusto/push-my-tabs/actions/runs/40127190753). Firefox's API credentials are stored as encrypted environment secrets; Chrome uses keyless federation and short-lived tokens.
+The GitHub environments `chrome-web-store` and `firefox-addons` have custom deployment rules for the `main` branch and `v*` tags only, without per-release reviewers. Both store jobs passed in the live [connection test](https://github.com/pengusto/waddle-shift/actions/runs/40127190753). Firefox's API credentials are stored as encrypted environment secrets; Chrome uses keyless federation and short-lived tokens.
 
 Chrome now uses a project owned by the existing Chrome publisher's Google account. It has no linked billing account, a dedicated service account without project roles, and the required APIs. GitHub's variables point to this project. The provider checks the immutable repository/owner IDs, exact Chrome environment, release workflow and allowed event/ref combinations. Only this repository's principal set can impersonate the service account, and the service account is linked to the existing publisher. The previous project's identity pool has been disabled after verification; the unused project itself is retained.
 

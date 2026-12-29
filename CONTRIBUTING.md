@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve Push My Tabs. Please open an issue before starting a larger change so the scope can be agreed first.
+Thanks for helping improve Waddle Shift. Please open an issue before starting a larger change so the scope can be agreed first.
 
 ## Local checks
 

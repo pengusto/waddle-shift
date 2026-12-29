@@ -1,19 +1,32 @@
 # Changelog
 
-All notable user-facing changes to Push My Tabs are documented here.
+All notable user-facing changes to Waddle Shift are documented here.
 
 ## Unreleased
 
+## 1.4.0 - 2026-12-29
+### Added
+
+- See how many of the seven core shortcuts are assigned and open the Chromium shortcut editor directly from the popup.
+- See your tab position and move tabs directly in the Shift popup, with your tab layout one click away in the header.
+- Choose Playful or Premium Minimal and follow the system theme or select light or dark.
+- Add an optional GitHub Sponsors link in the repository and README translations.
+
+### Fixed
+
+- Refresh the tab position and movement controls after moving a tab from the full settings page.
+- Keep errors and the retry button visible after rapid settings changes. A successful retry now clears its confirmation automatically.
+- Jump directly to the direction keys or TabLoop bindings when opening their shortcut settings. Keyboard focus follows the selected group.
+
 ### Changed
 
+- Use the Waddle Shift name for the project website, source links and new release archives.
+
+- Find the extension as Waddle Shift in the browser, toolbar and settings in all 15 languages.
 - Give the toolbar penguin purple sunglasses with directional arrows.
 - Bring back a richer purple Matrix background, with a pause control and reduced-motion support.
 - Use official browser and GitHub logos, with matching black or white browser-logo backgrounds for each theme.
 - Redesign the landing page around side-by-side interactive tab examples, with purple styling, dark mode by default and a remembered light-mode toggle.
-
-### Added
-
-- Add an optional GitHub Sponsors link in the repository and README translations.
 
 ## 1.3.4 - 2026-10-26
 ### Improved
@@ -90,7 +103,7 @@ All notable user-facing changes to Push My Tabs are documented here.
 - Add popup quick actions for first/last tab navigation, moving, duplicating, pinning, muting, and moving a tab to a new window.
 - Add matching Chrome and Firefox commands for the new tab actions.
 - Add next/previous window switching and moving the current tab to the next window.
-- Introduce Molebyte as the Push My Tabs mascot in the README and optional Chrome Web Store promotional artwork.
+- Introduce Molebyte as the Waddle Shift mascot in the README and optional Chrome Web Store promotional artwork.
 - Choose whether closing the active tab selects the tab before or after it.
 - Assign dedicated shortcuts for browser history back and forward.
 - Open a new tab before, after, or at the end of the current tab strip.

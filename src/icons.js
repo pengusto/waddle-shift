@@ -1,5 +1,6 @@
 // Consistent local SVG geometry; no HTML parsing or remote assets.
 const paths = {
+  window: [["path", { "d": "M3 8h13v13H3zM3 12h13M8 4h13v13h-2" }]],
   navigation: [["path", {"d": "m8 5-6 7 6 7M2 12h20m-6-7 6 7-6 7"}]],
   clock: [["circle", {"cx": "12", "cy": "12", "r": "9"}], ["path", {"d": "M12 6v6l4 2"}]],
   layout: [["rect", {"x": "3", "y": "4", "width": "18", "height": "16", "rx": "2"}], ["path", {"d": "M10 4v16"}]],

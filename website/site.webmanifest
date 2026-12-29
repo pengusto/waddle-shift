@@ -1,6 +1,6 @@
 {
-  "name": "Push My Tabs",
-  "short_name": "Push My Tabs",
+  "name": "Waddle Shift",
+  "short_name": "Waddle Shift",
   "start_url": "./",
   "scope": "./",
   "display": "browser",

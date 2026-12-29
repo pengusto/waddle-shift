@@ -2,10 +2,14 @@ import { api } from "./api.js";
 import { message } from "./i18n.js";
 
 // Serialize UI writes so a later selection cannot be overwritten by a slower save.
-export function createTaskRunner(status, retry) {
+export function createTaskRunner(status, retry, feedback) {
   let queue = Promise.resolve();
+  let feedbackTimer;
   function run(task, { success = "settingsSaved", failure = "settingsSaveFailed" } = {}) {
     const result = queue.then(async () => {
+      // Start the feedback lifecycle when the queued action actually runs, including retries.
+      clearTimeout(feedbackTimer);
+      feedback.hidden = false;
       status.hidden = false;
       status.textContent = message("savePending");
       retry.hidden = true;
@@ -13,12 +17,15 @@ export function createTaskRunner(status, retry) {
         await task();
         status.textContent = success ? message(success) : "";
         status.hidden = !success;
+        if (success) feedbackTimer = setTimeout(() => { feedback.hidden = true; }, 2400);
+        else feedback.hidden = true;
         return true;
       } catch (error) {
-        console.warn("Push My Tabs action failed:", error);
+        console.warn("Waddle Shift action failed:", error);
         status.textContent = message(failure, error.message);
         retry.hidden = false;
         retry.onclick = () => run(task, { success, failure });
+        feedback.scrollIntoView({ block: "nearest" });
         return false;
       }
     });

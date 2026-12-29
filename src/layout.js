@@ -47,6 +47,8 @@ export const PRESETS = {
 };
 
 export const DEFAULT_SETTINGS = {
+  appearance: "playful",
+  theme: "system",
   locale: "browser",
   layoutMode: "auto",
   layoutHints: {},

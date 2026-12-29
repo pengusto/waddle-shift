@@ -3,14 +3,14 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="../assets/banner-themes/air-traffic-mobile-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/push-my-tabs-air-traffic.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/banner-themes/air-traffic-light.png">
-  <img src="../assets/push-my-tabs-air-traffic.png" alt="Push My Tabs" width="100%">
+  <img src="../assets/push-my-tabs-air-traffic.png" alt="Waddle Shift" width="100%">
 </picture>
 
 [English](../../README.md) · [Deutsch](README.de.md) · 简体中文 · [日本語](README.ja.md) · [Español](README.es.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md)
 
 > 本译文由机器辅助生成，尚未经过母语使用者审校。如有差异，请以[英文 README](../../README.md) 为准。
 
-# Push My Tabs
+# Waddle Shift
 
 **按照标签页的排列方式切换和移动。**
 
@@ -21,7 +21,7 @@
 - [Chrome 网上应用店](https://chromewebstore.google.com/detail/bagfcickffpfkgecknaepmfleikeojik)，支持 Chrome 127 及更高版本
 - [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/push-my-tabs/)，支持 Firefox 142 及更高版本
 
-[网站](https://pengusto.github.io/push-my-tabs/)
+[网站](https://pengusto.github.io/waddle-shift/)
 
 ## 找到你的操作节奏
 
@@ -52,7 +52,7 @@ Chrome 根据窗口几何信息估算布局；打开侧边栏可能影响识别�
 
 无需账户，无分析、广告或远程代码。设置保存在浏览器中。Chrome 使用临时 `activeTab` 权限处理本地布局配置；Firefox 使用 `storage` 和 `browserSettings`，不读取页面数据。
 
-[隐私](../../PRIVACY.md) · [支持](https://github.com/pengusto/push-my-tabs/issues) · [发布版本](https://github.com/pengusto/push-my-tabs/releases) · [更新日志](../../CHANGELOG.md)
+[隐私](../../PRIVACY.md) · [支持](https://github.com/pengusto/waddle-shift/issues) · [发布版本](https://github.com/pengusto/waddle-shift/releases) · [更新日志](../../CHANGELOG.md)
 
 <details>
 <summary><strong>语言、开发与发布详情</strong></summary>
@@ -65,7 +65,7 @@ Chrome 和 Firefox 发布包使用同一套经过测试的源代码。Firefox 14
 
 ## 语言
 
-Chrome 和 Firefox 会根据浏览器界面语言自动选择扩展语言，也可以在设置页手动选择。Push My Tabs 支持英语、德语、西班牙语、法语、巴西葡萄牙语、意大利语、波兰语、土耳其语、日语、简体中文、阿拉伯语、俄语、乌克兰语、库尔德语（库尔曼吉语）和达里波斯语。不支持的浏览器语言将回退到英语。
+Chrome 和 Firefox 会根据浏览器界面语言自动选择扩展语言，也可以在设置页手动选择。Waddle Shift 支持英语、德语、西班牙语、法语、巴西葡萄牙语、意大利语、波兰语、土耳其语、日语、简体中文、阿拉伯语、俄语、乌克兰语、库尔德语（库尔曼吉语）和达里波斯语。不支持的浏览器语言将回退到英语。
 
 ## 在本地测试 Chrome 版本
 
@@ -101,7 +101,7 @@ jq empty manifests/chrome.json manifests/firefox.json
 
 ## Chrome 发布包
 
-需要 Node.js 22、`zip` 和 `unzip`。在干净的检出中运行一个命令即可执行全部检查并创建 `dist/push-my-tabs-chrome-<version>.zip`：
+需要 Node.js 22、`zip` 和 `unzip`。在干净的检出中运行一个命令即可执行全部检查并创建 `dist/waddle-shift-chrome-<version>.zip`：
 
 ```sh
 ./scripts/build-chrome.sh
@@ -121,7 +121,7 @@ jq empty manifests/chrome.json manifests/firefox.json
 
 在 `main` 上运行 **Actions → Create release**，输入下一个标签（如 `v1.3.0`），并保持商店提交选项启用。工作流会准备版本和变更日志、验证并构建两个包，然后创建 GitHub Release。一次性连接账号后，会将相同的包提交到 Chrome 和 Firefox。商店审核是异步进行的。[配置与重试](../releasing.md)。
 
-带标签的 Release 及对应的 Chrome 和 Firefox 归档位于 [GitHub Releases 页面](https://github.com/pengusto/push-my-tabs/releases)。
+带标签的 Release 及对应的 Chrome 和 Firefox 归档位于 [GitHub Releases 页面](https://github.com/pengusto/waddle-shift/releases)。
 
 参与项目请参阅 [CONTRIBUTING.md](../../CONTRIBUTING.md)，私下报告安全漏洞请参阅 [SECURITY.md](../../SECURITY.md)。
 
@@ -135,4 +135,4 @@ jq empty manifests/chrome.json manifests/firefox.json
 
 ## 支持开发
 
-如果 Push My Tabs 对你有帮助，欢迎[支持我的开源工作](https://github.com/sponsors/pengusto)。
+如果 Waddle Shift 对你有帮助，欢迎[支持我的开源工作](https://github.com/sponsors/pengusto)。

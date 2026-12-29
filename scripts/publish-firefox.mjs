@@ -49,7 +49,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const existing = await firefoxVersionState({ addonId, version, key, secret });
     let state = existing;
     if (!existing) {
-      stage = await mkdtemp(`${tmpdir()}/push-my-tabs-amo-`);
+      stage = await mkdtemp(`${tmpdir()}/waddle-shift-amo-`);
       await exec('unzip', ['-q', archive, '-d', stage]);
       // Use Mozilla's pinned client; credentials are inherited, never command arguments.
       await exec('npx', ['--yes', 'web-ext@10.5.0', 'sign', '--source-dir', stage, '--channel', 'listed', '--amo-metadata', 'dist/amo-metadata.json', '--approval-timeout', '0', '--no-input'], { timeout: 600000, maxBuffer: 2 * 1024 * 1024 });

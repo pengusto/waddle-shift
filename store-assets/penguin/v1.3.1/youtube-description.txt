@@ -1,9 +1,9 @@
-Push My Tabs — Your tabs. Your direction.
+Waddle Shift — Your tabs. Your direction.
 
 Direction-aware tab shortcuts for Chrome and Firefox. Switch tabs, move the active tab, and return to recently used open tabs with TabLoop.
 
-Install and learn more: https://pengusto.github.io/push-my-tabs/
-Source: https://github.com/pengusto/push-my-tabs
+Install and learn more: https://pengusto.github.io/waddle-shift/
+Source: https://github.com/pengusto/waddle-shift
 
 Original German Chrome demo shown. Native tab switching uses genuine before/after captures edited into a sequence; TabLoop shows recorded extension UI.
 

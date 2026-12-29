@@ -41,7 +41,7 @@ api.tabs.onRemoved.addListener(async (tabId, { isWindowClosing, windowId }) => {
 });
 
 api.commands.onCommand.addListener((command, commandTab) => executeCommand(command, commandTab));
-const uiCommands = [...COMMANDS, ...RECENT_TAB_COMMANDS, ...HISTORY_COMMANDS, ...TAB_CREATION_COMMANDS, ...TAB_ACTION_COMMANDS];
+const uiCommands = [...COMMANDS, ...RECENT_TAB_COMMANDS, ...HISTORY_COMMANDS, ...TAB_CREATION_COMMANDS, ...TAB_ACTION_COMMANDS, "move-backward", "move-forward"];
 api.runtime?.onMessage?.addListener((message, sender, sendResponse) => {
   if (message?.type !== "run-command" || !uiCommands.includes(message.command)) return;
   // Explicit response works in Firefox and Chrome 127, before Promise replies were supported.
@@ -58,6 +58,17 @@ api.runtime?.onMessage?.addListener((message, sender, sendResponse) => {
 
 async function executeCommand(command, commandTab, fromUI = false) {
   const quiet = (error) => { if (fromUI) throw error; };
+  // Direct movement in Shift never depends on the user's arrow-key preset.
+  if (fromUI && (command === "move-backward" || command === "move-forward")) {
+    const { tabs } = await currentContext(commandTab);
+    const index = tabs.findIndex(tab => tab.id === commandTab?.id);
+    const target = index + (command === "move-backward" ? -1 : 1);
+    if (index < 0 || !tabs[target] || tabs[index].pinned !== tabs[target].pinned) {
+      throw new Error("Tab cannot move past this boundary");
+    }
+    await api.tabs.move(commandTab.id, { index: target });
+    return;
+  }
   if (RECENT_TAB_COMMANDS.includes(command)) {
     await switchRecentTab(command);
     return;

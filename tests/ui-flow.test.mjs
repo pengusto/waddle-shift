@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { mock } from "node:test";
 
 const opened = [];
 globalThis.chrome = {
@@ -23,7 +24,9 @@ assert.equal(layoutStatusText(auto, { layout: null, confidence: "uncertain" }), 
 
 const status = { hidden: true, textContent: "" };
 const retry = { hidden: true };
-const run = createTaskRunner(status, retry);
+const feedback = { hidden: true, scrollIntoView() {} };
+mock.timers.enable({ apis: ["setTimeout"] });
+const run = createTaskRunner(status, retry, feedback);
 const events = [];
 let finishFirst;
 const first = run(async () => {
@@ -45,10 +48,15 @@ let writes = 0;
 const warn = console.warn;
 console.warn = () => {};
 try {
-  assert.equal(await run(async () => {
+  const saved = run(async () => {});
+  const failed = run(async () => {
     if (fails) throw new Error("storage unavailable");
     writes += 1;
-  }), false);
+  });
+  assert.equal(await saved, true);
+  assert.equal(await failed, false);
+  mock.timers.tick(2500);
+  assert.equal(feedback.hidden, false, "an earlier save must not hide a later error or retry button");
   assert.equal(status.textContent, "Could not save. Try again.");
   assert.equal(retry.hidden, false);
   assert.equal(writes, 0);
@@ -57,8 +65,11 @@ try {
   assert.equal(writes, 1, "retry repeats the actual failed save");
   assert.equal(retry.hidden, true);
   assert.equal(status.textContent, "Saved.");
-
+  assert.equal(feedback.hidden, false);
+  mock.timers.tick(2500);
+  assert.equal(feedback.hidden, true, "successful retries dismiss their own feedback");
 } finally {
+  mock.timers.reset();
   console.warn = warn;
 }
 

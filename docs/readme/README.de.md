@@ -3,14 +3,14 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="../assets/banner-themes/air-traffic-mobile-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/push-my-tabs-air-traffic.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/banner-themes/air-traffic-light.png">
-  <img src="../assets/push-my-tabs-air-traffic.png" alt="Push My Tabs" width="100%">
+  <img src="../assets/push-my-tabs-air-traffic.png" alt="Waddle Shift" width="100%">
 </picture>
 
 [English](../../README.md) · Deutsch · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Español](README.es.md) · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md)
 
 > Diese Übersetzung wurde maschinell unterstützt und noch nicht von einer muttersprachlichen Person geprüft. Bei Abweichungen gilt die [englische README](../../README.md).
 
-# Push My Tabs
+# Waddle Shift
 
 **Tabs wechseln und verschieben, wie sie angeordnet sind.**
 
@@ -21,7 +21,7 @@ Für alle, die horizontale oder vertikale Tabs lieber per Tastatur bedienen.
 - [Chrome Web Store](https://chromewebstore.google.com/detail/bagfcickffpfkgecknaepmfleikeojik) für Chrome 127 oder neuer
 - [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/push-my-tabs/) für Firefox 142 oder neuer
 
-[Website](https://pengusto.github.io/push-my-tabs/)
+[Website](https://pengusto.github.io/waddle-shift/)
 
 ## Finde deinen Rhythmus
 
@@ -52,7 +52,7 @@ Chrome schätzt das Layout anhand der Fenstergeometrie; eine offene Seitenleiste
 
 Keine Konten, Analysen, Werbung oder Remote-Code. Einstellungen bleiben lokal im Browser. Chrome nutzt vorübergehend `activeTab` für lokale Layoutprofile; Firefox nutzt `storage` und `browserSettings`, ohne Seitendaten zu lesen.
 
-[Datenschutz](../../PRIVACY.md) · [Support](https://github.com/pengusto/push-my-tabs/issues) · [Releases](https://github.com/pengusto/push-my-tabs/releases) · [Changelog](../../CHANGELOG.md)
+[Datenschutz](../../PRIVACY.md) · [Support](https://github.com/pengusto/waddle-shift/issues) · [Releases](https://github.com/pengusto/waddle-shift/releases) · [Changelog](../../CHANGELOG.md)
 
 <details>
 <summary><strong>Sprachen, Entwicklung und Releases</strong></summary>
@@ -65,7 +65,7 @@ Popup und Einstellungsseite teilen dieselben fünf Ansichten. Navigation bietet 
 
 ## Sprachen
 
-Chrome und Firefox wählen die Sprache der Erweiterung automatisch anhand der Browser-Sprache. In den Einstellungen kann sie auch manuell gewählt werden. Push My Tabs enthält Englisch, Deutsch, Spanisch, Französisch, brasilianisches Portugiesisch, Italienisch, Polnisch, Türkisch, Japanisch, vereinfachtes Chinesisch, Arabisch, Russisch, Ukrainisch, Kurdisch (Kurmandschi) und Dari. Nicht unterstützte Browser-Sprachen verwenden Englisch.
+Chrome und Firefox wählen die Sprache der Erweiterung automatisch anhand der Browser-Sprache. In den Einstellungen kann sie auch manuell gewählt werden. Waddle Shift enthält Englisch, Deutsch, Spanisch, Französisch, brasilianisches Portugiesisch, Italienisch, Polnisch, Türkisch, Japanisch, vereinfachtes Chinesisch, Arabisch, Russisch, Ukrainisch, Kurdisch (Kurmandschi) und Dari. Nicht unterstützte Browser-Sprachen verwenden Englisch.
 
 ## Lokaler Chrome-Test
 
@@ -101,7 +101,7 @@ jq empty manifests/chrome.json manifests/firefox.json
 
 ## Chrome-Release
 
-Node.js 22, `zip` und `unzip` werden benötigt. Aus einem sauberen Checkout führt ein Befehl alle Prüfungen aus und erstellt `dist/push-my-tabs-chrome-<version>.zip`:
+Node.js 22, `zip` und `unzip` werden benötigt. Aus einem sauberen Checkout führt ein Befehl alle Prüfungen aus und erstellt `dist/waddle-shift-chrome-<version>.zip`:
 
 ```sh
 ./scripts/build-chrome.sh
@@ -121,7 +121,7 @@ Firefox 142 oder neuer, Node.js 22, `npx`, `zip` und `unzip` werden benötigt. D
 
 Starte **Actions → Create release** auf `main`, gib das nächste Tag ein (zum Beispiel `v1.3.0`) und lass die Store-Einreichung aktiviert. Der Workflow aktualisiert Versionen und Changelog, prüft und baut beide Pakete und veröffentlicht einen GitHub-Release. Nach einmaliger Kontoverbindung reicht er dieselben Pakete bei Chrome und Firefox ein. Die Store-Prüfung bleibt asynchron. [Einrichtung und Wiederholung](../releasing.md).
 
-Getaggte Releases und die zugehörigen Chrome- und Firefox-Archive findest du auf der [GitHub-Releases-Seite](https://github.com/pengusto/push-my-tabs/releases).
+Getaggte Releases und die zugehörigen Chrome- und Firefox-Archive findest du auf der [GitHub-Releases-Seite](https://github.com/pengusto/waddle-shift/releases).
 
 Wie du mitarbeitest, steht in der [CONTRIBUTING.md](../../CONTRIBUTING.md). Sicherheitslücken meldest du privat nach der [SECURITY.md](../../SECURITY.md).
 
@@ -135,4 +135,4 @@ Die Erweiterung verwendet keine Host-Berechtigungen, Content-Skripte, Konten, An
 
 ## Entwicklung unterstützen
 
-Wenn dir Push My Tabs hilft, kannst du [meine Open-Source-Arbeit unterstützen](https://github.com/sponsors/pengusto).
+Wenn dir Waddle Shift hilft, kannst du [meine Open-Source-Arbeit unterstützen](https://github.com/sponsors/pengusto).

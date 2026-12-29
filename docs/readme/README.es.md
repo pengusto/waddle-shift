@@ -3,14 +3,14 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="../assets/banner-themes/air-traffic-mobile-light.png">
   <source media="(prefers-color-scheme: dark)" srcset="../assets/push-my-tabs-air-traffic.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/banner-themes/air-traffic-light.png">
-  <img src="../assets/push-my-tabs-air-traffic.png" alt="Push My Tabs" width="100%">
+  <img src="../assets/push-my-tabs-air-traffic.png" alt="Waddle Shift" width="100%">
 </picture>
 
 [English](../../README.md) · [Deutsch](README.de.md) · [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · Español · [한국어](README.ko.md) · [Português (Brasil)](README.pt-BR.md) · [Français](README.fr.md)
 
 > Esta traducción se generó con ayuda automática y aún no la ha revisado una persona nativa. Si hay diferencias, prevalece el [README en inglés](../../README.md).
 
-# Push My Tabs
+# Waddle Shift
 
 **Cambia y mueve pestañas según su disposición.**
 
@@ -21,7 +21,7 @@ Para quienes navegan con el teclado, con pestañas horizontales o verticales.
 - [Chrome Web Store](https://chromewebstore.google.com/detail/bagfcickffpfkgecknaepmfleikeojik) para Chrome 127 o posterior
 - [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/push-my-tabs/) para Firefox 142 o posterior
 
-[Sitio web](https://pengusto.github.io/push-my-tabs/)
+[Sitio web](https://pengusto.github.io/waddle-shift/)
 
 ## Encuentra tu ritmo
 
@@ -52,7 +52,7 @@ Chrome estima la disposición a partir de la geometría de la ventana; un panel 
 
 Sin cuentas, analíticas, publicidad ni código remoto. Los ajustes permanecen en el navegador. Chrome usa acceso temporal `activeTab` para perfiles locales; Firefox usa `storage` y `browserSettings` sin leer datos de las páginas.
 
-[Privacidad](../../PRIVACY.md) · [Ayuda](https://github.com/pengusto/push-my-tabs/issues) · [Versiones](https://github.com/pengusto/push-my-tabs/releases) · [Registro de cambios](../../CHANGELOG.md)
+[Privacidad](../../PRIVACY.md) · [Ayuda](https://github.com/pengusto/waddle-shift/issues) · [Versiones](https://github.com/pengusto/waddle-shift/releases) · [Registro de cambios](../../CHANGELOG.md)
 
 <details>
 <summary><strong>Idiomas, desarrollo y versiones</strong></summary>
@@ -65,7 +65,7 @@ El panel y las opciones comparten cinco vistas. Navegación ofrece acciones dire
 
 ## Idiomas
 
-Chrome y Firefox eligen el idioma según la interfaz del navegador. También puedes cambiarlo en la configuración. Push My Tabs incluye inglés, alemán, español, francés, portugués de Brasil, italiano, polaco, turco, japonés, chino simplificado, árabe, ruso, ucraniano, kurdo kurmanji y persa darí. Los idiomas no compatibles usan inglés.
+Chrome y Firefox eligen el idioma según la interfaz del navegador. También puedes cambiarlo en la configuración. Waddle Shift incluye inglés, alemán, español, francés, portugués de Brasil, italiano, polaco, turco, japonés, chino simplificado, árabe, ruso, ucraniano, kurdo kurmanji y persa darí. Los idiomas no compatibles usan inglés.
 
 ## Prueba local en Chrome
 
@@ -113,7 +113,7 @@ Para una copia de desarrollo de Chrome, carga `dist/chrome-dev` una vez y actual
 
 Ejecuta **Actions → Create release** en `main`, introduce la siguiente etiqueta (por ejemplo `v1.3.0`) y mantén activado el envío a las tiendas. El flujo prepara versiones y registro de cambios, valida y construye ambos paquetes y crea una publicación en GitHub. Tras conectar las cuentas una vez, envía los mismos paquetes a Chrome y Firefox. La revisión de las tiendas es asíncrona. [Configuración y reintentos](../releasing.md).
 
-Las versiones etiquetadas están en [GitHub Releases](https://github.com/pengusto/push-my-tabs/releases). Consulta [CONTRIBUTING.md](../../CONTRIBUTING.md) para colaborar y [SECURITY.md](../../SECURITY.md) para informar de una vulnerabilidad en privado.
+Las versiones etiquetadas están en [GitHub Releases](https://github.com/pengusto/waddle-shift/releases). Consulta [CONTRIBUTING.md](../../CONTRIBUTING.md) para colaborar y [SECURITY.md](../../SECURITY.md) para informar de una vulnerabilidad en privado.
 
 La extensión no usa permisos de host, scripts de contenido, cuentas, analítica, publicidad ni código remoto. El permiso `activeTab` de Chrome expone temporalmente solo la pestaña actual después de un atajo o una acción emergente para aplicar perfiles geométricos locales a su origen o ruta exacta. Firefox no solicita ese permiso ni lee datos de la página.
 
@@ -125,4 +125,4 @@ La extensión no usa permisos de host, scripts de contenido, cuentas, analítica
 
 ## Apoya el desarrollo
 
-Si Push My Tabs te resulta útil, puedes [apoyar mi trabajo de código abierto](https://github.com/sponsors/pengusto).
+Si Waddle Shift te resulta útil, puedes [apoyar mi trabajo de código abierto](https://github.com/sponsors/pengusto).
