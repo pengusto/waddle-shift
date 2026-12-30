@@ -97,8 +97,9 @@ async function executeCommand(command, commandTab, fromUI = false) {
       const target = command === "switch-first" ? tabs[0] : tabs.at(-1);
       if (target?.id && target.id !== activeTab.id) await api.tabs.update(target.id, { active: true }).catch(quiet);
     } else if (command === "move-first" || command === "move-last") {
-      const index = command === "move-first" ? 0 : Math.max(0, tabs.length - 1);
-      if (index !== activeTab.index) await api.tabs.move(activeTab.id, { index }).catch(quiet);
+      const section = tabs.filter(tab => Boolean(tab.pinned) === Boolean(activeTab.pinned));
+      const target = command === "move-first" ? section[0] : section.at(-1);
+      if (target && target.id !== activeTab.id) await api.tabs.move(activeTab.id, { index: target.index }).catch(quiet);
     } else if (command === "duplicate-tab") {
       if (api.tabs.duplicate) await api.tabs.duplicate(activeTab.id).catch(quiet);
     } else if (command === "toggle-pin") {

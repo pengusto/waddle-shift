@@ -4,6 +4,14 @@ All notable user-facing changes to Waddle Shift are documented here.
 
 ## Unreleased
 
+### Added
+
+- Locally prepared Waddle builds for Brave reload when a newer local version is installed. Store packages are unchanged.
+
+### Fixed
+
+- Moving a tab to the first or last position now respects pinned tab boundaries.
+
 ## 1.4.0 - 2026-12-29
 ### Added
 

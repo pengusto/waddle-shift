@@ -125,6 +125,15 @@ await listener("move-first");
 await listener("move-last");
 assert.deepEqual(moves, [[11, { index: 0 }], [11, { index: 2 }]], "first and last tab commands move the active tab");
 
+setActive(3, 5);
+tabs[0].pinned = tabs[1].pinned = true;
+await listener("move-first");
+assert.deepEqual(moves, [[13, { index: 2 }]], "move-first stops at the first unpinned tab");
+setActive(0, 5);
+tabs[0].pinned = tabs[1].pinned = true;
+await listener("move-last");
+assert.deepEqual(moves, [[10, { index: 1 }]], "move-last stays in the pinned section");
+
 setActive(1);
 tabs[1].pinned = false;
 tabs[1].mutedInfo = { muted: false };
