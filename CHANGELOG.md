@@ -6,9 +6,14 @@ All notable user-facing changes to Waddle Shift are documented here.
 
 ### Added
 
+- Choose recent tabs by window and position, limit TabLoop to this window, and practice shortcuts in settings.
+- Confirm the tab strip direction explicitly on Brave and see why a move was blocked.
+
 - Locally prepared Waddle builds for Brave reload when a newer local version is installed. Store packages are unchanged.
 
 ### Fixed
+
+- Keep directional closing aligned with reordered tabs.
 
 - Moving a tab to the first or last position now respects pinned tab boundaries.
 

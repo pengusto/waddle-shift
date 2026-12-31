@@ -1,9 +1,7 @@
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/assets/banner-themes/air-traffic-mobile-dark.png">
-  <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="docs/assets/banner-themes/air-traffic-mobile-light.png">
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/push-my-tabs-air-traffic.png">
-  <source media="(prefers-color-scheme: light)" srcset="docs/assets/banner-themes/air-traffic-light.png">
-  <img src="docs/assets/push-my-tabs-air-traffic.png" alt="Waddle Shift — Tabs that follow your direction." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/waddle-shift-dark.jpg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/waddle-shift-light.jpg">
+  <img src="docs/assets/waddle-shift-light.jpg" alt="Waddle Shift — A penguin directs flying tabs with signal lights" width="100%">
 </picture>
 
 English · [Deutsch](docs/readme/README.de.md) · [简体中文](docs/readme/README.zh-CN.md) · [日本語](docs/readme/README.ja.md) · [Español](docs/readme/README.es.md) · [한국어](docs/readme/README.ko.md) · [Português (Brasil)](docs/readme/README.pt-BR.md) · [Français](docs/readme/README.fr.md)
@@ -37,7 +35,7 @@ The adaptive preset maps the four direction commands to your tab layout, so swit
 ## Small actions. Fewer interruptions.
 
 - **Navigate by direction.** Switch tabs or move the active tab with the adaptive preset.
-- **TabLoop.** Switch across windows in last-used order, forward or backward. Assign the normal cycle shortcut first; quick cycling is optional.
+- **TabLoop.** Switch in last-used order, forward or backward. All windows remain the default; choose Current window in the TabLoop view to stay in the window where you started. Open **Choose recent tab** in the extension popup to browse candidates with ↑/↓, select with Enter or dismiss with Escape. Missing titles are shown as numbered choices; no browsing history is saved. Assign the normal cycle shortcut first; quick cycling is optional.
 - **Keep quick actions close.** Duplicate, pin, mute, jump to the first or last tab, or move a tab to a new window.
 - **Make it yours.** Choose your layout and shortcut assignments. Keep optional commands out of the way until you need them.
 
@@ -53,6 +51,10 @@ The adaptive preset maps the four direction commands to your tab layout, so swit
 In Chromium, the popup counts the four directions, browser back and forward, and new tab after the current tab. Hover over the count to see missing actions or click it to open the browser shortcut editor. When switching from the store version to a local build, disable the old copy first. Check all seven bindings under Waddle Shift because the two installations have separate IDs.
 
 The popup distinguishes **Natively detected**, **Automatically estimated**, and **Manually set** layouts. Chrome estimates from window geometry; an open side panel can affect the result. Firefox 142+ reads its vertical-tabs setting directly. Zen uses its own tab bar, so its inherited Firefox setting is ignored: confirm the estimated layout or choose a manual layout. Saved confirmations are shown as manually set.
+
+In **Brave**, Automatic keeps exact saved confirmations. When Shift can identify Brave and there is no exact match, choose **Horizontal** or **Vertical** once to set a global layout. If you change Brave’s tab layout, update **Layout → Global mode** in Waddle Shift to match. If Brave hides its identity, Shift uses the standard Chromium estimate.
+
+Use **Test shortcuts** in the full settings page to preview assigned Shift commands for 45 seconds. Keep that tab active. Shortcuts in other tabs and commands handled by the browser or other extensions still work normally. Press Escape to finish early.
 
 In **Layout**, confirmations now default to **All sites with this browser layout**. Confirm horizontal and vertical arrangements as needed; Automatic mode reuses the matching confirmation on other tabs when a command runs or the popup opens. Small measurement changes are allowed, but conflicting nearby confirmations and measurements near the estimation thresholds require confirmation. Larger unknown changes may also require confirmation. This is a conservative geometry estimate, not Chrome's native orientation setting or a live orientation-change event. Existing site/path exceptions stay scoped and take precedence; they are not automatically made global. A new shared confirmation also updates any matching exception for the current site/path so it takes effect immediately.
 

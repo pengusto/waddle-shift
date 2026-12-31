@@ -14,10 +14,11 @@ export function createTaskRunner(status, retry, feedback) {
       status.textContent = message("savePending");
       retry.hidden = true;
       try {
-        await task();
-        status.textContent = success ? message(success) : "";
-        status.hidden = !success;
-        if (success) feedbackTimer = setTimeout(() => { feedback.hidden = true; }, 2400);
+        const result = await task();
+        const statusKey = result?.statusKey ?? success;
+        status.textContent = statusKey ? message(statusKey) : "";
+        status.hidden = !statusKey;
+        if (statusKey) feedbackTimer = setTimeout(() => { feedback.hidden = true; }, 2400);
         else feedback.hidden = true;
         return true;
       } catch (error) {

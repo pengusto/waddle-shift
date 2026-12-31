@@ -51,3 +51,7 @@ All eight READMEs use native `<picture>`/`<source>` markup: narrow-screen source
 ## Push P identity (2026-10-24)
 
 The user selected concept B, a P with a transparent forward arrow, and requested the complete kit in the existing purple. The [logo kit and usage guide](../branding/README.md) contains SVG masters, outlined wordmarks, monochrome/reversed variants, raster exports, favicons, context mockups, and the preserved earlier icons. Extension and website runtime paths now use Push P. Painted README artwork and original UI screenshots remain unchanged.
+
+## Waddle Shift banner
+
+A penguin directs flying tabs with signal lights. Generated with OpenAI ImageGen using the Pengusto penguin character reference. The night scene adapts the daylight illustration. Both JPEGs are illustrations, not product screenshots.

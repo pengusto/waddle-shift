@@ -49,6 +49,7 @@ export const PRESETS = {
 export const DEFAULT_SETTINGS = {
   appearance: "playful",
   theme: "system",
+  tabLoopScope: "all",
   locale: "browser",
   layoutMode: "auto",
   layoutHints: {},
