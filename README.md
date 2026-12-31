@@ -8,11 +8,11 @@ English · [Deutsch](docs/readme/README.de.md) · [简体中文](docs/readme/REA
 
 # Waddle Shift
 
-<p align="center"><strong>Switch and move tabs the way they appear.</strong><br>Layout-aware keyboard shortcuts and quick tab actions for Chrome and Firefox.</p>
+<p align="center"><strong>Switch and move tabs the way they appear.</strong><br>Navigate horizontal or vertical tabs with keyboard shortcuts in Chrome and Firefox.</p>
 
 <p align="center"><a href="https://chromewebstore.google.com/detail/bagfcickffpfkgecknaepmfleikeojik"><strong>Install for Chrome ↗</strong></a> · <a href="https://addons.mozilla.org/firefox/addon/push-my-tabs/"><strong>Install for Firefox ↗</strong></a> · <a href="https://pengusto.github.io/waddle-shift/">Website</a></p>
 
-<p align="center">Chrome 127+ · Firefox 142+</p>
+<p align="center">Chrome 127+ · Firefox 142+ · <a href="#get-started">Get started</a></p>
 
 ## Find your flow
 
